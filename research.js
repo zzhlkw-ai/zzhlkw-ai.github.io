@@ -299,6 +299,8 @@
     select(0);
     const more=li.querySelector(".links button");
     more.textContent=localize("对比实验结果", "Compare results");
+    more.insertAdjacentHTML("afterbegin",svg('<path d="M3 3v16q0 2 2 2h16M8 15v-4m5 4V5m5 10V8" stroke-width="2.2"/>',"0 0 24 24"));
+    li.querySelector(".links a").prepend($(".bio .github svg").cloneNode(true));
     more.onclick=registerReader("taac-results","research",dialog,()=>{chart(project);showExperiments(project);});
   });
 })();

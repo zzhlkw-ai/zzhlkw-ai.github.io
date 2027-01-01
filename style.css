@@ -89,7 +89,7 @@ small,.meta,#feedback { color:var(--muted); font:400 .875rem var(--sans) }
 .links,.contact-line { display:flex; align-items:center; gap:24px }
 .links { margin-top:30px; font-size:1rem; flex-wrap:wrap; row-gap:10px }
 .bio .links { gap:12px }
-.bio .links a {
+.bio .links a, #projects .links > :is(button,a) {
   display:inline-flex; align-items:center; justify-content:center; gap:9px;
   min-width:8em; min-height:44px; padding:0 1.25em; border:1px solid transparent;
   border-radius:999px; font-weight:550; line-height:1.25;
@@ -98,14 +98,14 @@ small,.meta,#feedback { color:var(--muted); font:400 .875rem var(--sans) }
 .bio .github { color:#fffaf1; background:var(--ink); box-shadow:0 3px 7px #3422191c }
 .bio .links .email { color:var(--accent); border-color:#b4543899; background:#fffaf2a6 }
 @media (hover:hover) {
-  .bio .links a:hover { transform:translateY(-2px); box-shadow:0 5px 12px #512b181c }
+  .bio .links a:hover, #projects .links > :hover { transform:translateY(-2px); box-shadow:0 5px 12px #512b181c }
   .bio .github:hover { background:#483b32 }
   .bio .links .email:hover { background:var(--accent); color:#fffaf1 }
 }
-.bio .links a:active { transform:translateY(0); box-shadow:none }
-#projects button,[data-email],[data-readme] { color:var(--accent); border-bottom:1px solid; padding:4px 0 }
-#projects .links a:hover,#copy:hover { color:var(--accent) }
-#projects button:hover,[data-email]:hover,[data-readme]:hover { color:var(--ink) }
+.bio .links a:active, #projects .links > :active { transform:translateY(0); box-shadow:none }
+[data-email],[data-readme] { color:var(--accent); border-bottom:1px solid; padding:4px 0 }
+#copy:hover { color:var(--accent) }
+[data-email]:hover,[data-readme]:hover { color:var(--ink) }
 @media (min-width:761px) {
   #publications { grid-template-columns:minmax(0,.8fr) minmax(0,1.12fr) }
 }
@@ -122,7 +122,24 @@ small,.meta,#feedback { color:var(--muted); font:400 .875rem var(--sans) }
 #projects h3 { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 16px }
 #projects h3 span { margin:0; font-size:.9rem }
 #projects p { font-size:1.04rem; line-height:1.85; margin-top:14px }
-#projects .links { margin-top:18px }
+#projects .links { margin-top:22px; gap:12px; font-size:.96rem }
+#projects .links svg { width:19px; height:19px; flex:none }
+#projects .links button {
+  background:var(--accent); color:var(--paper); box-shadow:0 3px 8px #7b321a21;
+}
+#projects .links a {
+  color:var(--ink); background:var(--sheet);
+  border-color:color-mix(in srgb,var(--ink) 35%,transparent);
+}
+#projects .links > :focus-visible { outline-color:var(--accent) }
+@media (hover:hover) {
+  #projects .links button:hover { background:color-mix(in srgb,var(--accent) 82%,var(--ink)) }
+  #projects .links a:hover { border-color:var(--ink); background:var(--ink); color:var(--paper) }
+}
+@media (max-width:480px), (min-width:761px) and (max-width:900px) {
+  #projects .links { font-size:.9rem; gap:10px }
+  #projects .links > :is(button,a) { flex:1 0 auto; padding:0 .8em; gap:7px; min-width:0 }
+}
 .results { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:16px; line-height:1.5 }
 .results strong { color:var(--accent); font-weight:600 }
 #campus-results,#projects { margin-top:24px }

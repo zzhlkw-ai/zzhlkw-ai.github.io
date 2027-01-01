@@ -2,32 +2,32 @@
 (() => {
   const papers = [
     {
-      name: "MaskRec", field: "推荐系统",
-      lead: "同一个模型里，哪些行为能互相看见？",
-      abstract: "预测一次点击会不会带来转化，需要同时看用户、候选物品和多个场景里的历史行为。MaskRec 把这些信息都转成 token，放进同一个 Transformer 里。",
-      method: "DualQ 从用户和候选物品两个角度构造查询。TopoMask 再规定每个 token 可以读取哪些信息。各场景有各自的记忆，全局记忆负责汇总。",
-      result: "在相同的特征处理和输入构造下，换掉 HyFormer 风格的骨干后，测试集 AUC 从 0.824902 提升到 0.834640。",
-      source: "论文表 1 · 骨干对照实验", url: "https://arxiv.org/html/2608.27005v1#S4",
+      name: "MaskRec", field: localize("推荐系统", "Recommender systems"),
+      lead: localize("同一个模型里，哪些行为能互相看见？", "Which actions can see each other in a shared model?"),
+      abstract: localize("预测一次点击会不会带来转化，需要同时看用户、候选物品和多个场景里的历史行为。MaskRec 把这些信息都转成 token，放进同一个 Transformer 里。", "A post-click conversion model needs to account for the user, the candidate item and past actions across several domains. MaskRec turns these inputs into tokens for a single Transformer."),
+      method: localize("DualQ 从用户和候选物品两个角度构造查询。TopoMask 再规定每个 token 可以读取哪些信息。各场景有各自的记忆，全局记忆负责汇总。", "DualQ builds queries from the perspectives of the user and the candidate item. TopoMask controls which tokens each query can read. Domain memories collect local signals and global memory brings them together."),
+      result: localize("在相同的特征处理和输入构造下，换掉 HyFormer 风格的骨干后，测试集 AUC 从 0.824902 提升到 0.834640。", "With identical features and input construction, replacing the HyFormer-style backbone with MaskRec raised test AUC from 0.824902 to 0.834640."),
+      source: localize("论文表 1 · 骨干对照实验", "Table 1 · Backbone comparison"), url: "https://arxiv.org/html/2608.27005v1#S4",
       bib: ["article", "zhu2026topology", "Zhu, Zhihao and Han, Dezheng and Xia, Jikang and Guo, Shuaishuai",
         {journal:"arXiv preprint arXiv:2608.27005", year:2026, eprint:"2608.27005", archivePrefix:"arXiv", url:"https://arxiv.org/abs/2608.27005"}]
     },
     {
-      name: "FiUni", field: "持续学习",
-      lead: "FiUni 从每批数据里判断任务变化，再决定复用哪些知识。",
-      abstract: "连续到来的训练数据里，任务切换的时间往往未知。FiUni 比较新一批数据和历史任务的 Fisher 主子空间，判断它们有多相似。",
-      method: "如果两者相近，就复用已有子空间。部分重合时，保留共享方向，再补进新的方向。差异很大时，单独建立子空间。这些方向也用于约束 LoRA 的参数更新。",
-      result: "在 T5-Large 上，FiUni 在标准持续学习基准（SC）和长序列基准（LS）的平均得分分别为 75.0 和 68.3。训练时没有提供任务边界。",
-      source: "预印本表 1 · 三组随机种子的平均结果", url: "https://arxiv.org/html/2608.27070v1#S4",
+      name: "FiUni", field: localize("持续学习", "Continual learning"),
+      lead: localize("FiUni 从每批数据里判断任务变化，再决定复用哪些知识。", "FiUni detects task changes one batch at a time and decides what to reuse."),
+      abstract: localize("连续到来的训练数据里，任务切换的时间往往未知。FiUni 比较新一批数据和历史任务的 Fisher 主子空间，判断它们有多相似。", "When training data arrives in a stream, the boundaries between tasks may be unknown. FiUni compares the principal Fisher subspace of the incoming batch with those of previous tasks."),
+      method: localize("如果两者相近，就复用已有子空间。部分重合时，保留共享方向，再补进新的方向。差异很大时，单独建立子空间。这些方向也用于约束 LoRA 的参数更新。", "For a close match, FiUni reuses an existing subspace. For partial overlap, it keeps shared directions and adds new ones. For a poor match, it creates a separate subspace. These directions guide LoRA updates."),
+      result: localize("在 T5-Large 上，FiUni 在标准持续学习基准（SC）和长序列基准（LS）的平均得分分别为 75.0 和 68.3。训练时没有提供任务边界。", "On T5-Large, FiUni averaged 75.0 on the Standard CL benchmark and 68.3 on the Long Sequence benchmark, without task boundaries during training."),
+      source: localize("预印本表 1 · 三组随机种子的平均结果", "Preprint, Table 1 · Mean across three seeds"), url: "https://arxiv.org/html/2608.27070v1#S4",
       bib: ["inproceedings","han-etal-2026-unifying","Han, Dezheng and Zhang, Anbang and Zhu, Zhihao and Guo, Shuaishuai",
         {booktitle:"Findings of the Association for Computational Linguistics: EMNLP 2026", year:2026, pages:"15153--15177", publisher:"Association for Computational Linguistics", doi:"10.18653/2026.findings-emnlp.721", url:"https://aclanthology.org/2026.findings-emnlp.721/"}]
     },
     {
-      name: "心磁图", field: "医学信号处理",
-      lead: "我们把心磁波形和频谱结合起来，研究冠脉狭窄。",
-      abstract: "研究纳入单中心的 906 名受试者，探索能否通过心磁图区分冠状动脉狭窄超过 70% 的患者与体检对照人群。",
-      method: "两个分支都保留 6 × 6 传感器的空间布局。一路用三维卷积和 LSTM 读取原始波形，另一路提取傅里叶变换后的频谱特征，再按样本调整两路信息的权重。",
-      result: "按受试者分层做五折交叉验证，AUC 为 0.9607 ± 0.0100。对照组未统一接受 CTA 或 CAG 检查。结果仅反映本研究两组的内部区分能力，临床应用仍需独立验证。",
-      source: "PubMed · 研究摘要", url: "https://pubmed.ncbi.nlm.nih.gov/43110862/",
+      name: localize("心磁图", "Magnetocardiography"), field: localize("医学信号处理", "Biomedical signals"),
+      lead: localize("我们把心磁波形和频谱结合起来，研究冠脉狭窄。", "We combine waveforms and spectra to study coronary artery stenosis."),
+      abstract: localize("研究纳入单中心的 906 名受试者，探索能否通过心磁图区分冠状动脉狭窄超过 70% 的患者与体检对照人群。", "This single-center study used magnetocardiograms from 906 participants to distinguish patients with more than 70% coronary artery stenosis from health screening controls."),
+      method: localize("两个分支都保留 6 × 6 传感器的空间布局。一路用三维卷积和 LSTM 读取原始波形，另一路提取傅里叶变换后的频谱特征，再按样本调整两路信息的权重。", "Both branches preserve the 6 × 6 sensor layout. One uses 3D convolutions and an LSTM to process the raw signals. The other extracts Fourier features. The model adjusts the weight of each branch for each participant."),
+      result: localize("按受试者分层做五折交叉验证，AUC 为 0.9607 ± 0.0100。对照组未统一接受 CTA 或 CAG 检查。结果仅反映本研究两组的内部区分能力，临床应用仍需独立验证。", "Subject-level five-fold cross-validation yielded an AUC of 0.9607 ± 0.0100. Controls did not undergo systematic CTA or CAG verification. These results describe discrimination within this study. Clinical use requires independent validation."),
+      source: localize("PubMed · 研究摘要", "PubMed · Abstract"), url: "https://pubmed.ncbi.nlm.nih.gov/43110862/",
       bib: ["article","zhu2027magnetocardiography","Zhu, Zhihao and Han, Xiaole and Bu, Peili and Xiang, Min",
         {journal:"Computer Methods and Programs in Biomedicine", year:2027, volume:289, pages:109695, doi:"10.1016/j.cmpb.2026.109695"}]
     }
@@ -76,25 +76,25 @@
     return "@"+type+"{"+key+",\n" + Object.entries(fields).map(([k,v])=>"  "+k+" = {"+v+"}").join(",\n")+"\n}";
   }
   function cite(p) {
-    const btn = action("复制 BibTeX","citation",async () => {
+    const btn = action(localize("复制 BibTeX", "Copy BibTeX"),"citation",async () => {
       const code = bibtex(p);
       try {
         await navigator.clipboard.writeText(code);
-        btn.textContent = "已复制";
-        setTimeout(()=>btn.textContent="复制 BibTeX",2000);
+        btn.textContent = localize("已复制", "Copied");
+        setTimeout(()=>btn.textContent=localize("复制 BibTeX", "Copy BibTeX"),2000);
       } catch {
         const parent = btn.closest("article,li");
         let box = parent.querySelector("textarea");
         if (!box) {
           box = make("textarea","manual");
           box.readOnly = true;
-          box.setAttribute("aria-label","BibTeX 引用");
+          box.setAttribute("aria-label",localize("BibTeX 引用", "BibTeX citation"));
           parent.append(box);
         }
         box.value = code;
         box.focus();
         box.select();
-        btn.textContent = "请手动复制";
+        btn.textContent = localize("请手动复制", "Copy manually");
       }
     });
     btn.setAttribute("aria-live","polite");
@@ -121,16 +121,16 @@
       const scheme = make("div","scheme");
       scheme.append(sketch(i));
       const legend = make("div","legend");
-      (i===1?["相似度高　复用已有方向","部分重合　扩展子空间","相似度低　新建子空间"]:["时空分支　原始心磁波形","自适应融合　按样本加权","频空分支　傅里叶频谱"]).forEach(t=>legend.append(element("span",t)));
+      (i===1?[localize("相似度高　复用已有方向", "Close match · Reuse"),localize("部分重合　扩展子空间", "Partial match · Expand"),localize("相似度低　新建子空间", "Low similarity · Create")]:[localize("时空分支　原始心磁波形", "Time · Raw waveform"),localize("自适应融合　按样本加权", "Fusion · Adaptive weights"),localize("频空分支　傅里叶频谱", "Frequency · Spectrum")]).forEach(t=>legend.append(element("span",t)));
       scheme.append(legend);
       page.append(scheme);
     }
-    for(const [k,v] of [["摘要",p.abstract],["方法与贡献",p.method],["实验结果",p.result]]) {
+    for(const [k,v] of [[localize("摘要", "Overview"),p.abstract],[localize("方法与贡献", "Method"),p.method],[localize("实验结果", "Results"),p.result]]) {
       page.append(element("h3",k),element("p",v));
     }
     page.append(external(p.source,p.url));
     const foot = make("div","paper-actions");
-    foot.append(external("论文原文",p.link),...p.links.map(l=>l.cloneNode(true)),cite(p));
+    foot.append(external(localize("论文原文", "Paper"),p.link),...p.links.map(l=>l.cloneNode(true)),cite(p));
     page.append(foot);
     reader.showModal();
     reader.scrollTop = 0;
@@ -144,9 +144,13 @@
     p.title = source.textContent;
     p.link = source.href;
     p.links = [...li.querySelectorAll(".venue a")];
-    const show = () => read(p,i);
+    const id = ["paper-maskrec","paper-fiuni","paper-mcg"][i];
+    const show = registerReader(id, "publications", reader, () => {
+      read(p,i);
+      page.querySelector(".paper-actions").append(shareLink(id));
+    });
     const preview = action("","miniature",show);
-    preview.setAttribute("aria-label","查看"+p.name+"模型示意图");
+    preview.setAttribute("aria-label",localize("查看", "View ")+p.name+localize("模型示意图", " diagram"));
     preview.setAttribute("aria-haspopup","dialog");
     preview.append(sketch(i));
     const heading = make("div","paper-heading");
@@ -158,10 +162,10 @@
     caption.append(h);
     heading.append(caption,preview);
     const actions = make("div","paper-actions");
-    const more = action(i ? "研究详情" : "交互演示","study",show);
+    const more = action(i ? localize("研究详情", "Read more") : localize("交互演示", "Interactive demo"),"study",show);
     more.setAttribute("aria-haspopup","dialog");
     actions.append(more,...p.links,cite(p));
-    for(const n of [lead,actions]) n.lang="zh-CN";
+    for(const n of [lead,actions]) n.lang=document.documentElement.lang;
     heading.after(lead);
     li.append(actions);
   });
@@ -170,10 +174,10 @@
   // Grouped from _build_domain_memory_mask in the public TAAC implementation.
   function network() {
     const nodes = [
-      ["用户",18,11,"feature"],["全局记忆",50,11,"mem"],["物品",82,11,"feature"],
-      ["查询 A",15,37,"a"],["查询 B",85,37,"b"],
-      ["行为 A",15,63,"a"],["行为 B",85,63,"b"],
-      ["记忆 A",30,89,"a"],["记忆 B",70,89,"b"]
+      [localize("用户", "User"),18,11,"feature"],[localize("全局记忆", "Global"),50,11,"mem"],[localize("物品", "Item"),82,11,"feature"],
+      [localize("查询 A", "Query A"),15,37,"a"],[localize("查询 B", "Query B"),85,37,"b"],
+      [localize("行为 A", "Event A"),15,63,"a"],[localize("行为 B", "Event B"),85,63,"b"],
+      [localize("记忆 A", "Mem A"),30,89,"a"],[localize("记忆 B", "Mem B"),70,89,"b"]
     ];
     const all = nodes.map((_,i)=>i);
     const common = [0,1,2,3,4,7,8];
@@ -206,14 +210,14 @@
     const modes = ["TopoMask","Full Attention"].map((label,i)=>action(label,"",()=>{full=!!i;paint();}));
     switches.append(...modes);
     bar.append(switches,count);
-    note.append(message,make("div","hint","点选节点，查看它能读取的信息。示意图按公开代码简化，A、B 各取一条近期窗口外的行为，省略自连接。"));
+    note.append(message,make("div","hint",localize("点选节点，查看它能读取的信息。示意图按公开代码简化，A、B 各取一条近期窗口外的行为，省略自连接。", "Select a node to see what it can read. This simplified view shows one event outside the recent window in each of two domains. Self-connections are omitted.")));
     wrap.append(bar,stage,note);
     function paint(){
       const at = hover ?? selected;
       const keys = (full?all:rules[at]).filter(i=>i!==at);
       const [label,x,y] = nodes[at];
       modes.forEach((m,i)=>m.setAttribute("aria-pressed",String(full===!!i)));
-      count.textContent = keys.length+" / "+(nodes.length-1)+" 条";
+      count.textContent = keys.length+" / "+(nodes.length-1)+localize(" 条", " links");
       buttons.forEach((b,i)=>{
         b.setAttribute("aria-pressed",String(i===at));
         b.classList.toggle("blocked",i!==at&&!keys.includes(i));
@@ -227,7 +231,7 @@
         const d="M"+a*5+" "+b*3+" Q"+mx+" "+my+" "+x*5+" "+y*3;
         return '<g class="'+group+'"><path d="'+d+'"/><path class="pulse" pathLength="100" style="animation-delay:-'+(n*.27)+'s" d="'+d+'"/></g>';
       }).join("");
-      message.textContent=(label+" 可读取"+keys.map(i=>nodes[i][0]).join("、")+"。").replace(/ ([AB])/g,"\u00a0$1");
+      message.textContent=(label+localize(" 可读取", " can read ")+keys.map(i=>nodes[i][0]).join(localize("、", ", "))+localize("。", ".")).replace(/ ([AB])/g,"\u00a0$1");
     }
     paint();
     return wrap;
@@ -239,7 +243,7 @@
     const plot = make("div","auc-plot");
     plot.setAttribute("aria-live","polite");
     const series = ["test","valid"];
-    const toggles = ["测试集","验证集"].map((label,i)=>action(label,"",()=>renderScores(i)));
+    const toggles = [localize("测试集", "Test"),localize("验证集", "Validation")].map((label,i)=>action(label,"",()=>renderScores(i)));
     tabs.append(...toggles);
     const head = make("div","mode");
     head.append(element("strong","AUC"),tabs);
@@ -258,7 +262,7 @@
           marker.style.left=(Number(value)-lo)/(hi-lo)*100+"%";
           line.append(marker);
         }
-        row.append(element("span",exp.model),line,element("span",value??"未报告"));
+        row.append(element("span",exp.model),line,element("span",value??localize("未报告", "N/A")));
         plot.append(row);
       }
       const scale=make("div","auc-scale");
@@ -270,7 +274,7 @@
   const table=$("dialog table");
   const raw=make("details","raw-results");
   table.before(raw);
-  raw.append(element("summary","完整数值表"),table);
+  raw.append(element("summary",localize("完整数值表", "Full results")),table);
   document.querySelectorAll("#projects li").forEach((li,i)=>{
     const project=projects[i];
     const results=li.querySelector(".results");
@@ -280,11 +284,11 @@
     const text=make("p","stage-text");
     text.setAttribute("aria-live","polite");
     const descriptions=[
-      "初赛时，我用 Transformer 编码用户的点击记录，保留每次点击的先后顺序。",
-      "两次点击相隔几秒和相隔几天，含义可能不同。复赛加入了时间间隔和 ID 出现频率，再用 DualQ 从用户和候选物品两侧提取信息。",
+      localize("初赛时，我用 Transformer 编码用户的点击记录，保留每次点击的先后顺序。", "I started with a Transformer that keeps track of the order in which a user clicked on items."),
+      localize("两次点击相隔几秒和相隔几天，含义可能不同。复赛加入了时间间隔和 ID 出现频率，再用 DualQ 从用户和候选物品两侧提取信息。", "Two clicks seconds apart may mean something different from clicks days apart. In round two, I added time gaps and ID frequency, then used DualQ to model the interaction from both sides."),
       project.method
     ];
-    const stages=project.experiments.map((exp,j)=>action(["初赛","复赛","MaskRec"][j],"",()=>select(j)));
+    const stages=project.experiments.map((exp,j)=>action([localize("初赛", "Round 1"),localize("复赛", "Round 2"),"MaskRec"][j],"",()=>select(j)));
     function select(j) {
       stages.forEach((b,k)=>b.setAttribute("aria-pressed",String(j===k)));
       text.textContent=descriptions[j];
@@ -294,7 +298,7 @@
     results.after(steps,text);
     select(0);
     const more=li.querySelector(".links button");
-    more.textContent="对比实验结果";
-    more.onclick=()=>{chart(project);showExperiments(project);};
+    more.textContent=localize("对比实验结果", "Compare results");
+    more.onclick=registerReader("taac-results","research",dialog,()=>{chart(project);showExperiments(project);});
   });
 })();

@@ -9,7 +9,7 @@
       if (className === "paused") render();
     });
   }
-  toggle("#motion", "paused", "暂停动画", "播放动画");
+  toggle("#motion", "paused", localize("暂停动画", "Pause animation"), localize("播放动画", "Play animation"));
 
   // Build the flight in screen coordinates. The plane and its dashed wake share a curve.
   const air = $(".air");

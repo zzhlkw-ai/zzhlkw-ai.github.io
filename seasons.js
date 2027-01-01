@@ -101,7 +101,8 @@
     weather.append(fragment);
   }
 
-  let manual = null;
+  let manual = year.includes(sceneOnSwitch?.season)
+    ? {season:sceneOnSwitch.season, night:!!sceneOnSwitch.night} : null;
   let lastGrade;
   function update() {
     const {season,night} = manual || localScene(new Date());
@@ -127,7 +128,7 @@
     const changed = root.classList.contains("night") !== night;
     root.classList.toggle("night", night);
     if (changed) poster.dispatchEvent(new Event("lightchange"));
-    theme.title = night ? "切换到白天" : "切换到星夜";
+    theme.title = night ? localize("切换到白天", "Switch to daylight") : localize("切换到星夜", "Switch to night");
     theme.setAttribute("aria-label",theme.title);
     auto.setAttribute("aria-pressed",String(!manual));
   }

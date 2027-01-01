@@ -1,0 +1,132 @@
+/* Navigation and language */
+#sections { display:flex }
+#language { padding-inline:10px; font:600 .875rem Georgia,var(--serif); letter-spacing:.03em; position:relative; margin-left:4px }
+#language:before { content:""; position:absolute; left:-2px; height:15px; width:1px; background:var(--line) }
+#menu { display:none }
+.switching main { opacity:.08; transition:opacity .13s }
+.translated main { animation:translation .45s both }
+@keyframes translation { from { opacity:.15 } to { opacity:1 } }
+html[lang=en] { --serif:Georgia,"Times New Roman",serif }
+html[lang=en] #focus { font-family:Georgia,serif; font-size:min(2vw,3.5svh,2rem); letter-spacing:.04em }
+html[lang=en] #school span { display:block; margin:4px 0; line-height:1.4 }
+html[lang=en] #intro { line-height:1.65 }
+html[lang=en] #degrees li { flex-wrap:wrap; row-gap:2px }
+html[lang=en] .token { padding:8px 10px }
+html[lang=en] .token::before { margin-right:4px }
+html[lang=en] .stage-text { min-height:7.4em }
+html[lang=en] .papers h3 { hyphens:auto; overflow-wrap:anywhere }
+.paper-actions input { max-width:100% }
+@media(max-width:900px) {
+  .brand span { position:static; width:auto; height:auto; clip-path:none; overflow:visible }
+  #menu { display:grid; align-content:center; justify-content:center; gap:5px; width:36px; height:36px; order:5 }
+  #menu i { width:17px; height:1.5px; background:currentColor; transition:transform .22s }
+  .opened #menu i:first-child { transform:translateY(3.25px) rotate(45deg) }
+  .opened #menu i:last-child { transform:translateY(-3.25px) rotate(-45deg) }
+  #sections { display:none; position:absolute; left:0; right:0; top:calc(100% + 8px); border-radius:22px; padding:10px; background:var(--sheet); box-shadow:0 12px 32px #20140726; border:1px solid var(--line) }
+  .opened #sections { display:grid; grid-template-columns:1fr 1fr; gap:4px; animation:arrive .26s var(--ease) }
+  #sections a { justify-content:center; height:42px }
+  nav .brand { padding:0 13px; margin-right:8px; letter-spacing:.02em }
+  #language { padding-inline:13px }
+  html[lang=en] #focus { font-size:min(4.7vw,3svh) }
+}
+@media(max-width:760px) {
+  html[lang=en] .target { height:min(27svh,240px) }
+  html[lang=en] .about { gap:2svh }
+  html[lang=en] .seasons { gap:0 }
+  html[lang=en] .seasons button { font-size:.8rem; padding:0 7px }
+  html[lang=en] .token { font-size:.84rem; padding:9px 7px }
+  html[lang=en] .token::before { display:none }
+  html[lang=en] .stage-text { min-height:9em }
+  html[lang=en] #school { padding-top:9px; margin:12px 0 5px }
+  html[lang=en] #school span { font-size:.88rem }
+}
+@media(max-width:540px) {
+  html[lang=en] .seasons [data-season] { font-size:0; gap:0; width:36px; justify-content:center }
+  html[lang=en] .seasons svg { width:17px; height:17px }
+}
+@media(max-height:740px) and (max-width:760px) {
+  html[lang=en] .target { height:18svh }
+  html[lang=en] .bio #intro { font-size:1rem; margin-top:6px; line-height:1.4 }
+  html[lang=en] #degrees li { padding:3px 0; font-size:.875rem }
+  html[lang=en] .about { gap:10px }
+}
+@media(prefers-reduced-motion:reduce) { .translated main { animation:none } }
+
+/* The illustrated path */
+#path { width:min(86%,1130px); margin:auto; padding-top:104px; text-align:center }
+.route { height:clamp(280px,32vw,385px); position:relative; margin:10px auto; isolation:isolate }
+.ribbon { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none }
+.road { stroke:var(--line); stroke-width:11 }
+.trail-line { stroke:var(--accent); stroke-width:2; stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--reveal,1)) }
+.stop { position:absolute; transform:translate(-50%,-50%); width:16%; height:24px; text-align:center; outline-offset:3px }
+.stop svg { display:block; position:absolute; width:min(83%,126px); height:auto; left:50%; bottom:calc(100% + 2px); transform:translateX(-50%); stroke:#694231; stroke-linecap:round; stroke-linejoin:round; transition:translate .32s var(--ease),scale .32s var(--ease); transform-origin:left bottom }
+.stop i { display:block; margin:auto; width:14px; height:14px; background:var(--paper); border:2px solid var(--accent); border-radius:50%; box-shadow:0 0 0 4px var(--paper); transition:.24s }
+.stop b,.stop span { position:absolute; top:calc(100% + 7px); left:50%; transform:translateX(-50%); font:600 1.08rem/1.3 var(--serif); white-space:nowrap }
+.stop span { top:calc(100% + 34px); font: .87rem var(--sans); color:var(--muted) }
+.stop:is(:hover,:focus-visible,[aria-pressed=true]) svg { translate:0 -6px; scale:1.07 }
+.stop[aria-pressed=true] i { background:var(--accent); box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--accent) }
+.stop[aria-pressed=true] b { color:var(--accent) }
+.milestone { max-width:640px; border-top:1px solid var(--line); margin:auto; padding-top:22px; min-height:148px }
+.milestone small { display:inline-block; margin-left:15px; white-space:nowrap }
+.milestone p { font-size:1.05rem; line-height:1.65; margin-top:10px }
+#experience { min-height:80svh; padding-top:74px }
+@media(max-width:760px){
+  #path { padding-top:82px; width:min(94%,510px) }
+  .route { height:clamp(370px,92vw,450px); margin:28px auto 20px }
+  .stop { width:29% }
+  .stop svg { width:min(78%,95px) }
+  .stop b { font-size:.97rem }
+  .stop span { top:calc(100% + 30px); font-size:.84rem }
+  .milestone { width:92%; min-height:168px }
+  .milestone small { display:block; margin:6px 0 0 }
+  .milestone p { font-size:1rem }
+  #experience { min-height:auto; padding-top:32px }
+}
+.paused .trail-line { stroke-dashoffset:0 }
+@media(prefers-reduced-motion:reduce) { .trail-line { stroke-dashoffset:0 } }
+
+/* A quick signature in the sky, without a splash screen */
+.autograph {
+  position:absolute; width:clamp(150px,26vw,330px); height:auto; left:50%; top:33%; transform:translate(-50%,-50%);
+  stroke:currentColor; stroke-width:3.4; filter:drop-shadow(0 2px 8px #63281270); opacity:0
+}
+@media(prefers-reduced-motion:no-preference){
+  html.opening:not(.paused) .autograph { animation:inkFade 1.66s ease both }
+  .autograph>path { stroke-dasharray:1; animation:writeName 1.23s cubic-bezier(.34,.12,.24,.99) both }
+  .autograph g path { animation:seal .54s 1s both; transform-origin:0 0 }
+  html.opening:not(.paused) .heading h1 { animation-delay:1.02s }
+  html.opening:not(.paused) #focus { animation-delay:1.24s }
+  html.opening:not(.paused) .underline { animation-delay:1.45s }
+}
+@keyframes inkFade {
+  0% { opacity:0 } 12%,67% { opacity:1 }
+  100% { opacity:0; transform:translate(-50%,-105%) scale(.83) }
+}
+@keyframes writeName { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+@keyframes seal { 0%,100% { transform:scale(0) } 40% { transform:scale(1.2) rotate(90deg) } }
+
+/* Reading list */
+#notes { margin:auto; width:min(86%,910px); padding:95px 0 36px }
+.entries { margin-top:32px; border-bottom:1px solid var(--line) }
+.entries li { border-top:1px solid var(--line) }
+.entries button { display:flex; width:100%; align-items:center; gap:clamp(24px,5vw,75px); padding:28px 0; text-align:left }
+.margin-art { display:block; flex:none; width:min(18vw,155px); color:var(--muted); transition:transform .35s var(--ease) }
+.margin-art svg { display:block; stroke:none; width:100%; height:auto }
+.entries b { display:block; font:600 clamp(1.2rem,2vw,1.6rem)/1.4 var(--serif); margin:6px 0 }
+.entries small,.notebook small { color:var(--accent); font-weight:600; letter-spacing:.04em }
+.entries button>span:nth-child(2)>span { color:var(--muted); font:1rem/1.7 var(--serif) }
+.entries button:is(:hover,:focus-visible) b { color:var(--accent) }
+.entries button:hover .margin-art { transform:translateY(-4px) rotate(-3deg) }
+#note-close { position:sticky; float:right; z-index:2; top:14px; margin:0 14px -42px 0; width:42px; height:42px; border-radius:50%; background:var(--sheet); display:grid; place-items:center; box-shadow:0 2px 10px #2811061f }
+.notebook h2 { margin:12px 0 18px; text-wrap:pretty }
+.notebook p { font-size:1.06rem; line-height:1.86 }
+.notebook .margin-art { margin:20px auto; width:148px }
+.notebook .paper-actions { flex-wrap:wrap }
+.notebook .paper-actions a { white-space:normal }
+@media(max-width:600px) {
+  #notes { padding-top:75px }
+  .entries button { display:block; padding:22px 0 }
+  .entries .margin-art { float:right; width:75px; margin:-10px 0 2px 10px }
+  .entries b { margin-top:14px }
+  .entries button>span:nth-child(2)>span { line-height:1.5 }
+}

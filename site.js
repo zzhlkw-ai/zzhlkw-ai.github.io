@@ -45,10 +45,10 @@ for (const project of projects) {
   results.append(element("strong", project.award), ...project.stages.map(text => element("span", text)));
   const links = document.createElement("div");
   links.className = "links";
-  const more = element("button", "实验结果");
+  const more = element("button", localize("实验结果", "Results"));
   more.setAttribute("aria-haspopup", "dialog");
   more.onclick = () => showExperiments(project);
-  const repo = element("a", "项目代码");
+  const repo = element("a", localize("项目代码", "Code"));
   repo.href = project.repo;
   repo.target = "_blank";
   repo.rel = "noopener noreferrer";
@@ -58,8 +58,8 @@ for (const project of projects) {
 }
 
 function showExperiments(project) {
-  $("#detail-title").textContent = project.title + " · 实验结果";
-  $("[data-readme]").href = project.repo + "/blob/main/README_zh.md";
+  $("#detail-title").textContent = project.title + localize(" · 实验结果", " · Results");
+  $("[data-readme]").href = project.repo + localize("/blob/main/README_zh.md", "/blob/main/README_en.md");
   $("tbody").replaceChildren();
   $("dl").replaceChildren();
   for (const exp of project.experiments) {
@@ -82,14 +82,14 @@ $("#copy").onclick = async () => {
   clearTimeout(feedbackTimer);
   try {
     await navigator.clipboard.writeText(profile.email);
-    feedback.textContent = "邮箱地址已复制";
+    feedback.textContent = localize("邮箱地址已复制", "Email copied");
   } catch {
     const range = document.createRange();
     range.selectNodeContents($("#contact [data-email]"));
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    feedback.textContent = "已选中邮箱地址，请手动复制";
+    feedback.textContent = localize("已选中邮箱地址，请手动复制", "Email selected. Copy it manually.");
   }
   feedbackTimer = setTimeout(() => feedback.textContent = "", 3200);
 };
@@ -100,7 +100,7 @@ const poster = $(".poster");
 const target = $(".target");
 const bio = $(".bio");
 const scrollLink = $(".scroll");
-const links = [...document.querySelectorAll("nav a")];
+const links = [...document.querySelectorAll('nav a[href^="#"]')];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = x => Math.max(0, Math.min(1, x));
 let endBox, frame;

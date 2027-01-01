@@ -66,14 +66,15 @@
     [$(".vertical .canopy"),[[132,1178,96,77],[676,1219,27,36],[868,1178,37,52]]]
   ];
   for (const [group, shapes] of trees) {
-    for (const [x,y,rx,ry] of shapes) {
+    for (const [index,[x,y,rx,ry]] of shapes.entries()) {
+      const branch = svgNode("g", {class:["near-tree","little-tree","far-tree"][index]}, group);
       const count = rx>80 ? 64 : 13;
       for (let n=0; n<count; n++) {
         const angle = n*2.4, r = Math.sqrt((n+.5)/count);
         const cx=x + Math.cos(angle)*rx*r, cy=y + Math.sin(angle)*ry*r;
         const size=(rx>80 ? .82 : .44)*(.49+.73*Math.random());
         svgNode("path", {d:blossom,
-          transform:`translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${n*41}) scale(${size.toFixed(2)})`},group);
+          transform:`translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${n*41}) scale(${size.toFixed(2)})`},branch);
       }
     }
   }
@@ -123,7 +124,9 @@
       for (const button of seasonButtons)
         button.setAttribute("aria-pressed",String(button.dataset.season === season));
     }
+    const changed = root.classList.contains("night") !== night;
     root.classList.toggle("night", night);
+    if (changed) poster.dispatchEvent(new Event("lightchange"));
     theme.title = night ? "切换到白天" : "切换到星夜";
     theme.setAttribute("aria-label",theme.title);
     auto.setAttribute("aria-pressed",String(!manual));

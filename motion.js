@@ -13,11 +13,14 @@
 
   // Build the flight in screen coordinates. The plane and its dashed wake share a curve.
   const air = $(".air");
+  let alternate = false;
   function plotFlight() {
     const w = scene.clientWidth;
     const h = scene.clientHeight;
     const pt = (x,y) => Math.round(w*x) + " " + Math.round(h*y);
-    const route = w/h < 1.25
+    const route = alternate
+      ? `M -45 ${h*.58} C ${pt(.28,.45)} ${pt(.29,.65)} ${pt(.52,.55)} S ${pt(.81,.29)} ${w+80} ${h*.35}`
+      : w/h < 1.25
       ? `M -54 ${h*.42} C ${pt(.24,.32)} ${pt(.5,.56)} ${pt(.79,.44)} S ${pt(1,.37)} ${w+100} ${h*.33}`
       : `M -80 ${h*.49} C ${pt(.13,.34)} ${pt(.22,.32)} ${pt(.38,.46)} S ${pt(.66,.6)} ${pt(.76,.39)} S ${pt(.92,.28)} ${w+130} ${h*.22}`;
     air.querySelectorAll("path").forEach(path => path.setAttribute("d", route));
@@ -25,6 +28,35 @@
   }
   new ResizeObserver(plotFlight).observe(scene);
   plotFlight();
+  const plane = air.querySelector(".plane");
+  function flightAnimations() {
+    return air.getAnimations({subtree:true}).filter(a=>["glide","wake"].includes(a.animationName));
+  }
+  function setSpeed(rate) {
+    for (const animation of flightAnimations()) animation.updatePlaybackRate(rate);
+  }
+  // Slow the moving target down under the cursor. A keyboard focus must remain in view.
+  plane.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") setSpeed(.25); });
+  plane.addEventListener("pointerleave", () => setSpeed(1));
+  plane.addEventListener("focus", () => {
+    if (!plane.matches(":focus-visible")) return;
+    for (const animation of flightAnimations()) {
+      animation.currentTime = animation.effect.getTiming().duration * .24;
+      animation.pause();
+    }
+  });
+  plane.addEventListener("blur", () => {
+    for (const animation of flightAnimations()) animation.play();
+  });
+  plane.addEventListener("click", () => {
+    alternate = !alternate;
+    plotFlight();
+    for (const animation of flightAnimations()) {
+      animation.playbackRate = 1;
+      animation.currentTime = animation.effect.getTiming().duration * (scene.clientWidth < 700 ? .145 : .099);
+      animation.play();
+    }
+  });
 
   const sky = $(".sky");
   for (let n=0; n<80; n++) {

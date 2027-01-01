@@ -1,0 +1,107 @@
+/* Move the painted landscape and its window lights together. The text stays on the page. */
+.world,.controls,.effects,.horizon,.meadow {
+  position:absolute; inset:0; user-select:none; pointer-events:none;
+}
+.world {
+  --x:0; --y:0;
+  scale:1.035;
+  translate:calc(var(--x) * -.74%) calc(var(--y) * -.84%);
+}
+.world,.horizon,.meadow img,.near-tree,.snowcap path:nth-child(3),.grove,.sky .star,.sky .crescent {
+  transition:translate .65s cubic-bezier(.19,.72,.28,1);
+}
+.horizon,.meadow {
+  /* Finish the depth effect before the wide and portrait paintings crossfade. */
+  opacity:clamp(0,calc(1 - var(--t) * 2),1);
+}
+.details.horizontal { opacity:calc(1 - var(--mix)) }
+.horizon {
+  translate:calc(var(--x) * .56%) calc(var(--y) * .63%);
+  mask-image:linear-gradient(#000 44%,transparent 57%),radial-gradient(ellipse 27% 40% at 50% 29%,#000 66%,transparent 100%);
+}
+.world .sky .crescent,.world .sky .star {
+  translate:calc(var(--x) * .48cqw) calc(var(--y) * .57cqh);
+}
+.world .sky .crescent { transition:translate .7s var(--ease),opacity .5s,transform 1.15s var(--ease) }
+.sky i:not(.star) { transition:translate .6s var(--ease) }
+.meadow img,.near-tree,.snowcap path:nth-child(3),.grove {
+  translate:calc(var(--x) * -.82cqw) calc(var(--y) * -.71cqh);
+}
+.meadow .wide {
+  mask-image:radial-gradient(ellipse 13% 28% at 11.4% 77%,black 69%,transparent 99%),
+             linear-gradient(transparent 89%,black 97%);
+}
+.meadow .tall {
+  mask-image:radial-gradient(ellipse 17% 12% at 14% 72%,black 72%,transparent 99%),
+             linear-gradient(transparent 78%,black 91%);
+}
+/* The target rectangle follows the same object-fit and focal point as each illustration. */
+.controls { width:100%; height:100%; z-index:2 }
+.hot { display:block; position:absolute; padding:0; pointer-events:auto; border-radius:50%; touch-action:manipulation }
+.hot[hidden] { display:none }
+.hot:focus-visible,.air .plane:focus-visible { outline:2px dashed #fff6ce; outline-offset:3px }
+.hot:not(.sky-touch):hover { background:radial-gradient(ellipse,#ffe9ac22,transparent 68%) }
+.sky-touch { width:100%; height:54%; border-radius:0 }
+.sky-touch:focus-visible { outline-offset:-8px }
+.cottage { left:79%; top:72%; width:11%; height:18%; border-radius:24% }
+.grove { left:3.7%; top:59%; width:15.4%; height:30% }
+.shrub { left:75%; top:73%; width:5%; height:14% }
+.sapling { left:89%; top:67%; width:6%; height:20% }
+.world .sky .lit { opacity:0; transition:opacity .42s }
+.world.lights-on .sky .lit { opacity:var(--fade); filter:drop-shadow(0 0 8px #ffb035) drop-shadow(0 0 18px #ffce58) }
+.world.lights-on .sky .lit path { fill:#fff3ac }
+.hero-glow { fill:#ffd26a; opacity:.68 }
+@media (min-aspect-ratio:19/10) {
+  .controls {
+    width:max(100cqw,225cqh); height:max(100cqh,44.444cqw); left:50%; top:48%; transform:translate(-50%,-48%);
+  }
+}
+@media (max-aspect-ratio:5/4) {
+  .horizon { mask-image:linear-gradient(#000 49%,transparent 60%) }
+  .cottage { left:74%; top:70%; width:16%; height:7%; min-height:40px }
+  .grove { left:2%; top:64%; width:24%; height:15% }
+  .shrub { left:67%; top:69%; width:8%; height:8% }
+  .sapling { left:89%; top:66%; width:10%; height:10% }
+}
+@media (min-aspect-ratio:4/5) and (max-aspect-ratio:5/4) {
+  .controls { height:177.68cqw; top:76%; transform:translateY(-76%) }
+  .horizon { mask-image:linear-gradient(#000 19%,transparent 50%) }
+  .meadow .tall {
+    height:177.68cqw; top:76%; transform:translateY(-76%);
+  }
+}
+.air .plane {
+  display:block; cursor:pointer; pointer-events:auto; height:auto; min-height:44px;
+  padding:0; border-radius:45%; touch-action:manipulation;
+}
+.air .plane svg { display:block; width:100%; height:auto; transition:scale .25s }
+.air .plane:hover svg { scale:1.17 }
+.air .plane:before { content:""; position:absolute; inset:-11px; border-radius:50% }
+.effects { z-index:1; opacity:var(--fade); overflow:hidden }
+.meteor {
+  position:absolute; height:2px; border-radius:100%;
+  background:linear-gradient(90deg,transparent,#ffefad66,#fff); transform-origin:right;
+  box-shadow:0 0 9px #a1d9ff70;
+}
+.meteor:after {
+  content:""; position:absolute; right:-3px; top:-2px; width:6px; height:6px;
+  background:#fff; box-shadow:0 0 8px 3px #ffdb86,0 0 22px 5px #bdd7ff; border-radius:50%;
+}
+.effects i { display:block; position:absolute; pointer-events:none }
+.effects .petal { background:linear-gradient(130deg,#fff4e4,#ff9fbc 78%); border-radius:88% 8% 86% 26% }
+.effects .leaf {
+  background:linear-gradient(90deg,#ffaf35 50%,#cf4122 51%);
+  clip-path:polygon(46% 99%,49% 77%,13% 78%,22% 65%,0 40%,24% 44%,23% 26%,39% 37%,51% 0,64% 36%,78% 24%,76% 42%,100% 38%,79% 65%,87% 76%,54% 77%,53% 99%);
+}
+.effects .snow,.effects .firefly,.effects .glint {
+  background:#fff8de; border-radius:50%; box-shadow:0 0 6px #fffe;
+}
+.effects .firefly,.effects .glint { background:#fff6a4; box-shadow:0 0 7px 2px #ffe26f,0 0 15px 4px #ffc7478a }
+.paused .world,.paused .horizon,.paused .meadow img,.paused .near-tree,.paused .snowcap path,.paused .grove,
+.paused .world .sky i,.paused .world .sky .crescent { translate:none }
+.paused .world { scale:none }
+.paused .effects { display:none }
+@media(prefers-reduced-motion:reduce) {
+  .world { scale:none }
+  .effects { display:none }
+}

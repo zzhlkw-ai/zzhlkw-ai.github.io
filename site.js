@@ -125,6 +125,8 @@ function render() {
   scrollLink.inert = t > 0.26;
   $("#motion").inert = scrollLink.inert;
   $(".seasons").inert = scrollLink.inert;
+  $(".controls").inert = scrollLink.inert;
+  $(".air").inert = scrollLink.inert;
   $(".brand").style.setProperty("--progress", 100 * clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) + "%");
   const atBottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   const current = atBottom ? links.at(-1) : links.findLast(link =>

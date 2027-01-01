@@ -155,8 +155,10 @@ function drawHero(t) {
     poster.style.setProperty("--mix",clamp((t-.53)*2.2));
   }
   poster.style.setProperty("--fade",clamp(1-t*3.5));
-  bio.style.setProperty("--show",clamp((t-.65)/.35));
-  if (bio.inert !== (t < .72)) bio.inert = t < .72;
+  const show = clamp((t-.72)/.28);
+  bio.toggleAttribute("inert", show === 0);
+  bio.style.opacity = show;
+  bio.style.transform = show > 0 && show < 1 ? `translateY(${24*(1-show)}px)` : "none";
   if (controls[0].inert !== (t > .26)) {
     for (const control of controls) control.inert = t > .26;
   }
@@ -193,7 +195,16 @@ function scheduleRender() {
     render();
   });
 }
+// A restored page can still have a pending frame from before navigation.
+window.addEventListener("pageshow", event => {
+  if (!event.persisted) return;
+  cancelAnimationFrame(frame);
+  frame = null;
+  measure();
+  scheduleRender();
+});
 window.addEventListener("scroll",scheduleRender,{passive:true});
+window.addEventListener("scrollend",scheduleRender);
 // Browser toolbars can resize the visual viewport without changing the 100svh scene.
 window.addEventListener("resize",scheduleRender);
 portraitPhone.addEventListener("change",measure);

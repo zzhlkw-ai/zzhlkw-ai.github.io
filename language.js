@@ -42,7 +42,19 @@ function registerReader(id, section, modal, open) {
     open();
   };
 }
+// Route old bookmarks to their original project or paper.
+const oldLinks = {
+  "#notes": "#research",
+  "#note-click-time": "#taac-results",
+  "#note-attention": "#paper-maskrec",
+  "#note-subspaces": "#paper-fiuni"
+};
 function visitReader() {
+  const target = oldLinks[location.hash];
+  if (target) {
+    history.replaceState(null,"",target);
+    if (target === "#research") document.getElementById("research").scrollIntoView({behavior:"instant"});
+  }
   const entry = routes.get(location.hash);
   for (const d of document.querySelectorAll("dialog[open]")) d.close();
   if (!entry) return;
@@ -51,7 +63,7 @@ function visitReader() {
 }
 window.addEventListener("hashchange",visitReader);
 document.addEventListener("DOMContentLoaded",()=>{
-  if(routes.has(location.hash)) visitReader();
+  if(routes.has(location.hash) || oldLinks[location.hash]) visitReader();
 });
 
 (() => {

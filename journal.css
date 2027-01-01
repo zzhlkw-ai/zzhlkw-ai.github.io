@@ -25,6 +25,7 @@ html[lang=en] .papers h3 { hyphens:auto; overflow-wrap:anywhere }
   #sections { display:none; position:absolute; left:0; right:0; top:calc(100% + 8px); border-radius:22px; padding:10px; background:var(--sheet); box-shadow:0 12px 32px #20140726; border:1px solid var(--line) }
   .opened #sections { display:grid; grid-template-columns:1fr 1fr; gap:4px; animation:arrive .26s var(--ease) }
   #sections a { justify-content:center; height:42px }
+  #sections a:last-child:nth-child(odd) { grid-column:1 / -1 }
   nav .brand { padding:0 13px; margin-right:8px; letter-spacing:.02em }
   #language { padding-inline:13px }
   html[lang=en] #focus { font-size:min(4.7vw,3svh) }
@@ -104,29 +105,3 @@ html[lang=en] .papers h3 { hyphens:auto; overflow-wrap:anywhere }
 }
 @keyframes writeName { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
 @keyframes seal { 0%,100% { transform:scale(0) } 40% { transform:scale(1.2) rotate(90deg) } }
-
-/* Reading list */
-#notes { margin:auto; width:min(86%,910px); padding:95px 0 36px }
-.entries { margin-top:32px; border-bottom:1px solid var(--line) }
-.entries li { border-top:1px solid var(--line) }
-.entries button { display:flex; width:100%; align-items:center; gap:clamp(24px,5vw,75px); padding:28px 0; text-align:left }
-.margin-art { display:block; flex:none; width:min(18vw,155px); color:var(--muted); transition:transform .35s var(--ease) }
-.margin-art svg { display:block; stroke:none; width:100%; height:auto }
-.entries b { display:block; font:600 clamp(1.2rem,2vw,1.6rem)/1.4 var(--serif); margin:6px 0 }
-.entries small,.notebook small { color:var(--accent); font-weight:600; letter-spacing:.04em }
-.entries button>span:nth-child(2)>span { color:var(--muted); font:1rem/1.7 var(--serif) }
-.entries button:is(:hover,:focus-visible) b { color:var(--accent) }
-.entries button:hover .margin-art { transform:translateY(-4px) rotate(-3deg) }
-#note-close { position:sticky; float:right; z-index:2; top:14px; margin:0 14px -42px 0; width:42px; height:42px; border-radius:50%; background:var(--sheet); display:grid; place-items:center; box-shadow:0 2px 10px #2811061f }
-.notebook h2 { margin:12px 0 18px; text-wrap:pretty }
-.notebook p { font-size:1.06rem; line-height:1.86 }
-.notebook .margin-art { margin:20px auto; width:148px }
-.notebook .paper-actions { flex-wrap:wrap }
-.notebook .paper-actions a { white-space:normal }
-@media(max-width:600px) {
-  #notes { padding-top:75px }
-  .entries button { display:block; padding:22px 0 }
-  .entries .margin-art { float:right; width:75px; margin:-10px 0 2px 10px }
-  .entries b { margin-top:14px }
-  .entries button>span:nth-child(2)>span { line-height:1.5 }
-}

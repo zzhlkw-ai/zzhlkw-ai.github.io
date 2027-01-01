@@ -98,10 +98,10 @@ small,.meta,#feedback { color:var(--muted); font:400 .875rem var(--sans) }
 #projects .links { margin-top:18px }
 .results { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:16px; line-height:1.5 }
 .results strong { color:var(--accent); font-weight:600 }
-#recruitment,#projects { margin-top:24px }
-#recruitment,#jobs li,#projects li { padding:20px 0; border-top:1px solid var(--line) }
+#campus-results,#projects { margin-top:24px }
+#campus-results,#jobs li,#projects li { padding:20px 0; border-top:1px solid var(--line) }
 #experience p { font-size:1.04rem; margin-top:7px; line-height:1.8 }
-#offers strong { white-space:nowrap; color:var(--accent); font-weight:600 }
+#campus-results strong { white-space:nowrap; color:var(--accent); font-weight:600 }
 #jobs h3 { display:flex; align-items:baseline }
 #jobs small { margin-left:auto; font-variant-numeric:tabular-nums }
 #contact { text-align:center; padding:14svh 6vw 10svh }

@@ -1,4 +1,4 @@
-// 主页资料。实习按开始时间从近到远排列。
+// 主页资料。实习按开始时间从近到远排列。秋招信息直接在 index.html 的 campus-results 中编辑。
 const profile = {
   name: "Zhihao Zhu",
   email: "zzhlkw@gmail.com",
@@ -11,12 +11,6 @@ const profile = {
     { degree: "硕士", period: "2024.09 — 2027.03", note: "预计毕业" },
     { degree: "本科", period: "2020.09 — 2024.06" }
   ],
-  recruitment: {
-    year: 2027,
-    role: "算法工程师",
-    companies: ["京东", "拼多多", "华为", "百度", "快手", "腾讯"],
-    ssp: 4
-  },
   internships: [
     {
       company: "快手", team: "快 Star", period: "2026.10 — 至今",

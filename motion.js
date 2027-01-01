@@ -9,7 +9,6 @@
       if (className === "paused") render();
     });
   }
-  toggle("#theme", "night", "切换到星夜", "切换到落日");
   toggle("#motion", "paused", "暂停动画", "播放动画");
 
   // Build the flight in screen coordinates. The plane and its dashed wake share a curve.

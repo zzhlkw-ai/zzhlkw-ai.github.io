@@ -59,9 +59,10 @@
   });
 
   const sky = $(".sky");
-  for (let n=0; n<80; n++) {
+  const smallSky = matchMedia("(max-width:760px), (pointer:coarse)").matches;
+  for (let n=0; n<(smallSky ? 34 : 80); n++) {
     const point = document.createElement("i");
-    const star = n >= 21;
+    const star = n >= (smallSky ? 10 : 21);
     if (star) point.className = "star";
     point.style.left = Math.random()*100 + "%";
     point.style.top = (star ? Math.random()*49 : 81 + Math.random()*19) + "%";

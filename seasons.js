@@ -83,7 +83,8 @@
     weather.replaceChildren();
     if (season==="summer" || reducedMotion.matches) return;
     const snow = season==="winter";
-    const count = (snow ? 82 : season==="spring" ? 38 : 27) * (compact.matches ? .6 : 1);
+    const count = compact.matches ? (snow ? 22 : 12) :
+      (snow ? 82 : season==="spring" ? 38 : 27);
     const fragment = document.createDocumentFragment();
     for (let i=0; i<count; i++) {
       const flake = document.createElement("i");

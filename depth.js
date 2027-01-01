@@ -12,12 +12,21 @@
 
   // Reuse the decoded paper textures. The masks overlap in the open sky and fields.
   const originals = [...land.querySelectorAll("img")];
-  for (const plane of ["horizon","meadow"]) {
-    const layer = document.createElement("div");
-    layer.className = plane;
-    layer.append(...originals.map(image=>image.cloneNode()));
-    land.append(layer);
+  function syncLayers() {
+    if (portraitPhone.matches) {
+      land.querySelectorAll(".horizon,.meadow").forEach(layer=>layer.remove());
+      return;
+    }
+    if (land.querySelector(".horizon")) return;
+    for (const plane of ["horizon","meadow"]) {
+      const layer = document.createElement("div");
+      layer.className = plane;
+      layer.append(...originals.map(image=>image.cloneNode()));
+      land.append(layer);
+    }
   }
+  syncLayers();
+  portraitPhone.addEventListener("change",syncLayers);
   for (const lamp of lamps) {
     const halo = lamp.querySelector("path").cloneNode();
     halo.setAttribute("class","hero-glow");
@@ -52,7 +61,8 @@
   }
   function camera() {
     queued = false;
-    const progress = clamp(scrollY / Math.max(1,scene.clientHeight));
+    if (portraitPhone.matches) return;
+    const progress = clamp(scrollY / layout.duration);
     const moving = !still() && progress < 1;
     if (!moving && !active) return;
     active = moving;
@@ -73,11 +83,12 @@
     }
   }
   function schedule() {
+    if (portraitPhone.matches || (!active && scrollY >= layout.duration)) return;
     if (!queued) { queued = true; requestAnimationFrame(camera); }
   }
   function release() { pointer=null; schedule(); }
   poster.addEventListener("pointermove", event => {
-    if (still()) return;
+    if (still() || event.pointerType==="touch") return;
     pointer = { x:event.clientX,y:event.clientY };
     schedule();
   },{passive:true});
@@ -85,7 +96,19 @@
   poster.addEventListener("pointercancel",release);
   poster.addEventListener("pointerup",event => { if(event.pointerType !== "mouse") release(); });
   window.addEventListener("blur",release);
-  window.addEventListener("scroll",schedule,{passive:true});
+  function syncCamera() {
+    pointer = null;
+    if (portraitPhone.matches) {
+      window.removeEventListener("scroll",schedule);
+      active = false;
+      moveCamera(0,0);
+    } else {
+      window.addEventListener("scroll",schedule,{passive:true});
+      schedule();
+    }
+  }
+  portraitPhone.addEventListener("change",syncCamera);
+  syncCamera();
   window.addEventListener("resize",release);
   new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:["data-season"]});
 

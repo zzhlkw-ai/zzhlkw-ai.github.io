@@ -94,50 +94,112 @@ $("#copy").onclick = async () => {
   feedbackTimer = setTimeout(() => feedback.textContent = "", 3200);
 };
 
-// Measure the final illustration box again if the viewport or type changes.
+// Scroll uses document coordinates measured only when the layout changes.
 const scene = $(".scene");
 const poster = $(".poster");
 const target = $(".target");
 const bio = $(".bio");
-const scrollLink = $(".scroll");
+const brand = $(".brand");
+const controls = [...poster.querySelectorAll(".scroll,#motion,.seasons,.controls,.air")];
 const links = [...document.querySelectorAll('nav a[href^="#"]')];
+const sections = links.map(link => $(link.hash));
+const route = $(".route");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const portraitPhone = matchMedia("(max-width:760px) and (orientation:portrait)");
 const clamp = x => Math.max(0, Math.min(1, x));
-let endBox, frame;
+let layout, frame, lastT, currentLink, lastReveal, lastPercent;
+
 function measure() {
   const box = target.getBoundingClientRect();
   const screen = scene.getBoundingClientRect();
-  endBox = [box.top - screen.top, screen.right - box.right, screen.bottom - box.bottom, box.left - screen.left];
+  const y = window.scrollY;
+  const phone = portraitPhone.matches;
+  const scale = box.width / screen.width;
+  layout = {
+    phone, scale,
+    duration: Math.max(1, $("#about").offsetTop),
+    insets: [box.top-screen.top, screen.right-box.right, screen.bottom-box.bottom, box.left-screen.left],
+    crop: Math.max(0, screen.height - box.height/scale),
+    tops: sections.map(node => node.getBoundingClientRect().top + y),
+    routeTop: route.getBoundingClientRect().top + y,
+    height: document.documentElement.scrollHeight
+  };
+  lastT = undefined;
+  poster.classList.toggle("mobile-frame", phone);
+  if (phone) {
+    poster.style.removeProperty("inset");
+    poster.style.removeProperty("--t");
+    poster.style.removeProperty("--mix");
+  } else {
+    poster.style.removeProperty("transform");
+    poster.style.removeProperty("clip-path");
+  }
   render();
 }
 
-function render() {
-  frame = null;
-  const progress = clamp(window.scrollY / Math.max(1, $("#about").offsetTop));
-  const t = reducedMotion.matches || document.documentElement.classList.contains("paused")
-    ? Number(progress > 0.5) : progress * progress * (3 - 2 * progress);
-  poster.style.inset = endBox.map(d => d*t + "px").join(" ");
-  poster.style.setProperty("--t", t);
-  poster.style.setProperty("--fade", clamp(1 - t*3.5));
-  poster.style.setProperty("--mix", clamp((t - 0.53)*2.2));
-  bio.style.setProperty("--show", clamp((t - 0.65)/0.35));
-  bio.inert = t < 0.72;
-  scrollLink.inert = t > 0.26;
-  $("#motion").inert = scrollLink.inert;
-  $(".seasons").inert = scrollLink.inert;
-  $(".controls").inert = scrollLink.inert;
-  $(".air").inert = scrollLink.inert;
-  $(".brand").style.setProperty("--progress", 100 * clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) + "%");
-  const atBottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-  const current = atBottom ? links.at(-1) : links.findLast(link =>
-    $(link.hash).getBoundingClientRect().top <= innerHeight * 0.44);
-  for (const link of links) {
-    if (link === current) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
+function drawHero(t) {
+  if (t === lastT) return;
+  lastT = t;
+  const {phone, insets, scale, crop} = layout;
+  if (phone) {
+    // Keep the filtered painting at a constant resolution. Crop around the cottage.
+    const zoom = 1 + (scale-1)*t;
+    const cut = crop*t/zoom*scale;
+    const upper = cut*.76;
+    const dy = insets[0]*t - upper*zoom;
+    poster.style.transform = `translate3d(${insets[3]*t}px,${dy}px,0) scale(${zoom})`;
+    poster.style.clipPath = `inset(${upper}px 0 ${cut-upper}px round ${22*t/zoom}px)`;
+  } else {
+    poster.style.inset = insets.map(d => d*t + "px").join(" ");
+    poster.style.setProperty("--t",t);
+    poster.style.setProperty("--mix",clamp((t-.53)*2.2));
+  }
+  poster.style.setProperty("--fade",clamp(1-t*3.5));
+  bio.style.setProperty("--show",clamp((t-.65)/.35));
+  if (bio.inert !== (t < .72)) bio.inert = t < .72;
+  if (controls[0].inert !== (t > .26)) {
+    for (const control of controls) control.inert = t > .26;
   }
 }
-window.addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(render); }, { passive: true });
-window.addEventListener("resize", measure);
-reducedMotion.addEventListener("change", render);
-new ResizeObserver(measure).observe(scene);
+
+function render() {
+  const y = window.scrollY;
+  const h = window.innerHeight;
+  const progress = clamp(y/layout.duration);
+  const t = reducedMotion.matches || document.documentElement.classList.contains("paused")
+    ? Number(progress > .5) : progress*progress*(3-2*progress);
+  drawHero(t);
+  const percent = Math.round(100*clamp(y/Math.max(1,layout.height-h)));
+  if (lastPercent !== percent) {
+    lastPercent = percent;
+    brand.style.setProperty("--progress", percent+"%");
+  }
+  const reveal = clamp((y+h-layout.routeTop)/(h*.65));
+  if (reveal !== lastReveal) {
+    lastReveal = reveal;
+    route.style.setProperty("--reveal",reveal);
+  }
+  const active = y+h >= layout.height-2 ? links.at(-1) :
+    links.findLast((_,i) => layout.tops[i] <= y+h*.44);
+  if (active !== currentLink) {
+    currentLink?.removeAttribute("aria-current");
+    active?.setAttribute("aria-current","location");
+    currentLink = active;
+  }
+}
+function scheduleRender() {
+  if (!frame) frame = requestAnimationFrame(() => {
+    frame = null;
+    render();
+  });
+}
+window.addEventListener("scroll",scheduleRender,{passive:true});
+// Browser toolbars can resize the visual viewport without changing the 100svh scene.
+window.addEventListener("resize",scheduleRender);
+portraitPhone.addEventListener("change",measure);
+reducedMotion.addEventListener("change",scheduleRender);
+const layoutObserver = new ResizeObserver(measure);
+for (const node of [document.body, scene, target, bio, route, ...document.querySelectorAll("main > section")]) {
+  layoutObserver.observe(node);
+}
 measure();

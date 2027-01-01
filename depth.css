@@ -105,3 +105,19 @@
   .world { scale:none }
   .effects { display:none }
 }
+
+/* On phones, pan and crop one painting rather than resizing the filtered layers. */
+.poster.mobile-frame { transform-origin:0 0; box-shadow:none }
+.mobile-frame .wide { display:none }
+.mobile-frame .scenery { transform:translateZ(0) }
+.mobile-frame .air[inert] { visibility:hidden }
+.mobile-frame .air[inert] * { animation-play-state:paused }
+@media(max-width:760px), (pointer:coarse) {
+  nav,.seasons,#motion { -webkit-backdrop-filter:none; backdrop-filter:none }
+  nav { background:#fff9efee }
+  .night nav { background:#1d2339f5 }
+  .seasons,#motion { background:#282333a8 }
+  .illustration.entering { animation-name:arrive; animation-duration:.48s }
+  .entering { animation-duration:.48s }
+  .sky .star:nth-child(even) { animation:none; opacity:.7 }
+}

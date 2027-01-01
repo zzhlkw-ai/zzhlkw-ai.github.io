@@ -64,14 +64,7 @@
       }
     });
     line.querySelectorAll("path").forEach(p=>p.setAttribute("d",d));
-    tick();
-  }
-  function tick(){
-    const r=track.getBoundingClientRect();
-    const reveal=clamp((innerHeight-r.top)/(innerHeight*.65));
-    track.style.setProperty("--reveal",reveal);
   }
   new ResizeObserver(draw).observe(track);
-  window.addEventListener("scroll",tick,{passive:true});
   draw();
 })();

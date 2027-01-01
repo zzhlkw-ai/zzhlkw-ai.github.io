@@ -99,6 +99,8 @@ const scene = $(".scene");
 const poster = $(".poster");
 const target = $(".target");
 const bio = $(".bio");
+const contactLinks = $(".bio .links");
+const heroTitle = $(".heading");
 const brand = $(".brand");
 const controls = [...poster.querySelectorAll(".scroll,#motion,.seasons,.controls,.air")];
 const links = [...document.querySelectorAll('nav a[href^="#"]')];
@@ -107,7 +109,12 @@ const route = $(".route");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const portraitPhone = matchMedia("(max-width:760px) and (orientation:portrait)");
 const clamp = x => Math.max(0, Math.min(1, x));
-let layout, frame, lastT, currentLink, lastReveal, lastPercent;
+function smoothStep(from, to, value) {
+  const x = clamp((value-from)/(to-from));
+  return x*x*(3-2*x);
+}
+
+let layout, frame, lastProgress, lastTime, currentLink, lastReveal, lastPercent;
 
 function measure() {
   const box = target.getBoundingClientRect();
@@ -124,22 +131,24 @@ function measure() {
     routeTop: route.getBoundingClientRect().top + y,
     height: document.documentElement.scrollHeight
   };
-  lastT = undefined;
+  lastProgress = undefined;
   poster.classList.toggle("mobile-frame", phone);
   if (phone) {
     poster.style.removeProperty("inset");
     poster.style.removeProperty("--t");
     poster.style.removeProperty("--mix");
   } else {
+    heroTitle.style.removeProperty("translate");
     poster.style.removeProperty("transform");
     poster.style.removeProperty("clip-path");
   }
   render();
 }
 
-function drawHero(t) {
-  if (t === lastT) return;
-  lastT = t;
+function drawHero(progress) {
+  if (progress === lastProgress) return;
+  lastProgress = progress;
+  const t = smoothStep(0, 1, progress);
   const {phone, insets, scale, crop} = layout;
   if (phone) {
     // Keep the filtered painting at a constant resolution. Crop around the cottage.
@@ -147,30 +156,51 @@ function drawHero(t) {
     const cut = crop*t/zoom*scale;
     const upper = cut*.76;
     const dy = insets[0]*t - upper*zoom;
+    // Keep the name clear of the moving crop while it fades.
+    heroTitle.style.translate = "0 " + upper*.65 + "px";
     poster.style.transform = `translate3d(${insets[3]*t}px,${dy}px,0) scale(${zoom})`;
     poster.style.clipPath = `inset(${upper}px 0 ${cut-upper}px round ${22*t/zoom}px)`;
   } else {
     poster.style.inset = insets.map(d => d*t + "px").join(" ");
     poster.style.setProperty("--t",t);
-    poster.style.setProperty("--mix",clamp((t-.53)*2.2));
+    poster.style.setProperty("--mix",smoothStep(.53, .98, t));
   }
-  poster.style.setProperty("--fade",clamp(1-t*3.5));
-  const show = clamp((t-.72)/.28);
+  const fade = 1 - smoothStep(0, .32, progress);
+  poster.style.setProperty("--fade",fade);
+  heroTitle.style.opacity = 1 - smoothStep(.04, .4, progress);
+  if (controls[0].inert !== (fade === 0)) {
+    for (const control of controls) control.inert = fade === 0;
+  }
+
+  // On phones the text follows the lower edge of the painting, never behind it.
+  const show = phone ? smoothStep(.4, .89, progress) : smoothStep(.64, .98, progress);
+  const offset = phone ? insets[2]*(1-t) : 24*(1-show);
   bio.toggleAttribute("inert", show === 0);
   bio.style.opacity = show;
-  bio.style.transform = show > 0 && show < 1 ? `translateY(${24*(1-show)}px)` : "none";
-  if (controls[0].inert !== (t > .26)) {
-    for (const control of controls) control.inert = t > .26;
-  }
+  bio.style.transform = show > 0 && offset > 0 ? `translateY(${offset}px)` : "none";
+  const linksVisible = smoothStep(phone ? .59 : .7, 1, progress);
+  contactLinks.toggleAttribute("inert", linksVisible === 0);
+  contactLinks.style.opacity = linksVisible;
 }
 
-function render() {
+function render(now) {
   const y = window.scrollY;
   const h = window.innerHeight;
   const progress = clamp(y/layout.duration);
-  const t = reducedMotion.matches || document.documentElement.classList.contains("paused")
-    ? Number(progress > .5) : progress*progress*(3-2*progress);
-  drawHero(t);
+  const still = reducedMotion.matches || document.documentElement.classList.contains("paused");
+  let position = still ? Number(progress > .5) : progress;
+  if (layout.phone && !still && now && lastProgress != null && progress !== lastProgress) {
+    // Damp uneven touch samples for ~32 ms. Pull the lag to zero at both anchors.
+    const dt = lastTime == null ? 16 : Math.min(50, now-lastTime);
+    const limit = Math.min(.08, progress, 1-progress);
+    const lag = (lastProgress-progress)*Math.exp(-dt/32);
+    if (Math.abs(lag) > .0005 && limit > 0) {
+      position += Math.max(-limit, Math.min(limit, lag));
+      scheduleRender();
+    }
+  }
+  lastTime = now;
+  drawHero(position);
   const percent = Math.round(100*clamp(y/Math.max(1,layout.height-h)));
   if (lastPercent !== percent) {
     lastPercent = percent;
@@ -190,9 +220,9 @@ function render() {
   }
 }
 function scheduleRender() {
-  if (!frame) frame = requestAnimationFrame(() => {
+  if (!frame) frame = requestAnimationFrame(now => {
     frame = null;
-    render();
+    render(now);
   });
 }
 // A restored page can still have a pending frame from before navigation.

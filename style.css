@@ -92,6 +92,19 @@ small,.meta,#feedback { color:var(--muted); font:400 .875rem var(--sans) }
 #projects button,[data-email],[data-readme] { color:var(--accent); border-bottom:1px solid; padding:4px 0 }
 .links a:hover,#copy:hover { color:var(--accent) }
 #projects button:hover,[data-email]:hover,[data-readme]:hover { color:var(--ink) }
+@media (min-width:761px) {
+  #publications { grid-template-columns:minmax(0,.8fr) minmax(0,1.12fr) }
+}
+.papers { margin-top:24px; overflow-wrap:anywhere }
+.papers li { padding:19px 0; border-top:1px solid var(--line) }
+.papers h3 { font:600 clamp(1.15rem,1.46vw,1.34rem)/1.32 Georgia,"Times New Roman",serif }
+.papers h3 a:hover { color:var(--accent) }
+.papers p { margin-top:7px; font:.9rem/1.55 var(--sans); color:var(--muted) }
+.papers strong { color:var(--ink); white-space:nowrap }
+.papers small { display:inline-block; font-size:.8rem; padding-left:.35em }
+.venue { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; margin-top:6px; font-size:.875rem; line-height:1.5 }
+.venue a { color:var(--accent); text-decoration:underline; text-underline-offset:4px }
+.venue a:hover { color:var(--ink) }
 #projects h3 { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 16px }
 #projects h3 span { margin:0; font-size:.9rem }
 #projects p { font-size:1.04rem; line-height:1.85; margin-top:14px }
@@ -150,7 +163,7 @@ dd { margin:6px 0 0; font:1rem/1.85 var(--serif) }
 }
 @media (max-width:760px) {
   nav { top:max(14px,env(safe-area-inset-top)); padding:3px 5px; font-size:.875rem }
-  nav a { padding:0 min(2.3vw,14px) }
+  nav a { padding:0 min(1.9vw,14px) }
   .brand { gap:6px; margin-right:1vw; letter-spacing:0 }
   .spread { width:min(86%,490px); grid-template-columns:1fr; min-height:auto; gap:32px; padding:90px 0 24px }
   .about { align-content:center; gap:3svh; padding:60px 0 10px }
@@ -174,7 +187,7 @@ dd { margin:6px 0 0; font:1rem/1.85 var(--serif) }
   #intro { margin-top:8px; line-height:1.65 }
 }
 @media (max-width:375px) {
-  nav a { padding:0 1.8vw }
+  nav a { padding:0 1.45vw }
   .links { gap:12px; font-size:.9rem }
   .bio h2 { font-size:1.65rem }
   #degrees li { gap:8px }

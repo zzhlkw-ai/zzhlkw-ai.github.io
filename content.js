@@ -8,7 +8,7 @@ const profile = {
   college: "控制科学与工程学院",
   intro: "我在山东大学读研，研究方向是推荐系统。现在在快手实习，主要做搜索、广告和推荐的精排模型。",
   education: [
-    { degree: "硕士", period: "2024.09 — 2027.03", note: "预计毕业" },
+    { degree: "硕士", period: "2024.09 — 2027.07", note: "预计毕业" },
     { degree: "本科", period: "2020.09 — 2024.06" }
   ],
   internships: [

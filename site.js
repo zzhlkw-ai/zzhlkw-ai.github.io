@@ -26,6 +26,14 @@ for (const item of profile.education) {
   $("#degrees").append(li);
 }
 
+const { year, role, companies, ssp } = profile.recruitment;
+$("#recruitment-title").append(year + " 届秋招", element("span", role));
+const companyNames = new Intl.ListFormat("zh-CN").format(companies);
+$("#offers").append(
+  "收到了" + companyNames + "的 " + companies.length + " 份 Offer，其中 ",
+  element("strong", ssp + " 份 SSP"), "。"
+);
+
 for (const job of profile.internships) {
   const title = element("h3", job.company);
   if (job.team) title.append(element("span", job.team));

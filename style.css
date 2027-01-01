@@ -98,9 +98,10 @@ small,.meta,#feedback { color:var(--muted); font:400 .875rem var(--sans) }
 #projects .links { margin-top:18px }
 .results { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:16px; line-height:1.5 }
 .results strong { color:var(--accent); font-weight:600 }
-#jobs,#projects { margin-top:24px }
-#jobs li,#projects li { padding:20px 0; border-top:1px solid var(--line) }
-#jobs p { font-size:1.04rem; margin-top:7px; line-height:1.8 }
+#recruitment,#projects { margin-top:24px }
+#recruitment,#jobs li,#projects li { padding:20px 0; border-top:1px solid var(--line) }
+#experience p { font-size:1.04rem; margin-top:7px; line-height:1.8 }
+#offers strong { white-space:nowrap; color:var(--accent); font-weight:600 }
 #jobs h3 { display:flex; align-items:baseline }
 #jobs small { margin-left:auto; font-variant-numeric:tabular-nums }
 #contact { text-align:center; padding:14svh 6vw 10svh }
@@ -161,7 +162,7 @@ dd { margin:6px 0 0; font:1rem/1.85 var(--serif) }
   #school { padding-top:14px; margin:16px 0 6px }
   h3 span { font-size:.89rem; margin-left:10px }
   #degrees li { font-size:.94rem; gap:10px }
-  #jobs p,#projects p { font-size:1rem }
+  #experience p,#projects p { font-size:1rem }
   #projects h3 span { width:100% }
   .results { font-size:.9rem; column-gap:12px }
   footer { font-size:.85rem }

@@ -86,11 +86,25 @@ h3 span { font:400 1rem var(--sans); margin-left:14px; color:var(--muted) }
 #school { padding-top:22px; border-top:1px solid var(--line); margin:26px 0 10px }
 #degrees li { display:flex; align-items:baseline; gap:16px; padding:6px 0; font-variant-numeric:tabular-nums }
 small,.meta,#feedback { color:var(--muted); font:400 .875rem var(--sans) }
-.links,.github,.contact-line { display:flex; align-items:center; gap:24px }
+.links,.contact-line { display:flex; align-items:center; gap:24px }
 .links { margin-top:30px; font-size:1rem; flex-wrap:wrap; row-gap:10px }
-.github { gap:7px }
+.bio .links { gap:12px }
+.bio .links a {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  min-width:8em; min-height:44px; padding:0 1.25em; border:1px solid transparent;
+  border-radius:999px; font-weight:550; line-height:1.25;
+  transition:background .18s,color .18s,box-shadow .18s,transform .18s;
+}
+.bio .github { color:#fffaf1; background:var(--ink); box-shadow:0 3px 7px #3422191c }
+.bio .links .email { color:var(--accent); border-color:#b4543899; background:#fffaf2a6 }
+@media (hover:hover) {
+  .bio .links a:hover { transform:translateY(-2px); box-shadow:0 5px 12px #512b181c }
+  .bio .github:hover { background:#483b32 }
+  .bio .links .email:hover { background:var(--accent); color:#fffaf1 }
+}
+.bio .links a:active { transform:translateY(0); box-shadow:none }
 #projects button,[data-email],[data-readme] { color:var(--accent); border-bottom:1px solid; padding:4px 0 }
-.links a:hover,#copy:hover { color:var(--accent) }
+#projects .links a:hover,#copy:hover { color:var(--accent) }
 #projects button:hover,[data-email]:hover,[data-readme]:hover { color:var(--ink) }
 @media (min-width:761px) {
   #publications { grid-template-columns:minmax(0,.8fr) minmax(0,1.12fr) }
@@ -127,7 +141,7 @@ footer {
   max-width:1110px; width:85%; margin:auto; border-top:1px solid var(--line);
   display:flex; justify-content:space-between; padding:32px 0 46px; font-size:.875rem; color:var(--muted)
 }
-footer a:hover,.github:hover { color:var(--accent) }
+footer a:hover { color:var(--accent) }
 html:has(dialog[open]) { overflow:hidden }
 dialog {
   width:min(92%,700px); max-height:86svh; padding:0; border:none; border-radius:22px; color:inherit;
@@ -167,7 +181,7 @@ dd { margin:6px 0 0; font:1rem/1.85 var(--serif) }
   .brand { gap:6px; margin-right:1vw; letter-spacing:0 }
   .spread { width:min(86%,490px); grid-template-columns:1fr; min-height:auto; gap:32px; padding:90px 0 24px }
   .about { align-content:center; gap:3svh; padding:60px 0 10px }
-  .target { height:clamp(110px,36svh,400px) }
+  .target { height:clamp(110px,34svh,400px) }
   .illustration { height:auto; aspect-ratio:1.12; border-radius:22px }
   .bio h2 { font-size:1.95rem }
   p { font-size:1rem; line-height:1.85; margin-top:.8em }

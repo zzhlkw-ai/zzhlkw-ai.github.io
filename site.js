@@ -10,10 +10,11 @@ function element(tag, text) {
 
 document.title = profile.name + " · " + profile.role;
 document.querySelectorAll("[data-name]").forEach(node => node.textContent = profile.name);
-document.querySelectorAll("[data-email]").forEach(node => {
-  node.href = "mailto:" + profile.email;
-  node.textContent = profile.email;
-});
+const mailto = "mailto:" + profile.email;
+$(".email").href = mailto;
+$(".email").title = profile.email;
+$("[data-email]").href = mailto;
+$("[data-email]").textContent = profile.email;
 $("#focus").textContent = profile.role;
 $(".github").href = profile.github;
 $("#year").textContent = new Date().getFullYear();

@@ -6,9 +6,11 @@
   <meta name="description" content="Zhihao Zhu，算法工程师，山东大学控制科学与工程学院。关注推荐系统精排、行为序列与非序列特征的统一建模。">
   <title>Zhihao Zhu · 算法工程师</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=buttons-1">
-  <script defer src="content.js?v=buttons-1"></script>
-  <script defer src="site.js?v=buttons-1"></script>
+  <link rel="stylesheet" href="style.css?v=motion-1">
+  <link rel="stylesheet" href="motion.css?v=motion-1">
+  <script defer src="content.js?v=motion-1"></script>
+  <script defer src="site.js?v=motion-1"></script>
+  <script defer src="motion.js?v=motion-1"></script>
 </head>
 <body id="home">
   <nav aria-label="主导航">
@@ -18,7 +20,28 @@
     <a href="#research">研究</a>
     <a href="#experience">经历</a>
     <a href="#contact">联系</a>
+    <button id="theme" aria-label="切换到星夜" title="切换到星夜">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z" stroke-linejoin="round"/><path d="M16 3v5m-2.5-2.5h5M20 9v2m-1-1h2"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2M4.2 19.8l2.2-2.2M17.6 6.4l2.2-2.2"/></svg>
+    </button>
   </nav>
+  <svg class="symbols" aria-hidden="true" width="0" height="0">
+    <defs>
+      <g id="glider" stroke="none">
+        <path fill="#f4a870" d="M-31 14 33 -4 -11 24 -9 6Z"/>
+        <path fill="#a34331" d="M-9 6 -11 24 4 11 33 -4Z"/>
+        <path fill="#fff7de" d="M-34 -17 33 -4 -9 6Z"/>
+        <path fill="#ffe2a9" d="M-9 6 33 -4 -31 14Z"/>
+        <path fill="#fff1ca" d="M-6 10 33 -4 -14 21Z"/>
+      </g>
+      <path id="spark" d="M0-32 Q2-3 27 0 Q2 3 0 32 Q-2 3-27 0 Q-2-3 0-32" fill="#fff5c4" stroke="none"/>
+      <g id="steam" stroke="#fff8df" stroke-width="8" fill="none">
+        <path d="M-31 0 C-70-61 16-65-30-138"/>
+        <path d="M7-7 C-33-64 62-105 10-177"/>
+        <path d="M43 2 C16-31 82-69 57-112"/>
+      </g>
+    </defs>
+  </svg>
   <main>
     <div class="journey">
       <div id="about"></div>
@@ -26,11 +49,33 @@
         <div class="poster">
           <img class="wide" src="assets/dusk.webp" alt="" fetchpriority="high">
           <img class="tall" src="assets/phone.webp" alt="" fetchpriority="high">
+          <div class="sky" aria-hidden="true">
+            <svg class="crescent" viewBox="0 0 84 84"><path d="M49 5A37 37 0 1 0 76 54A31 31 0 0 1 49 5Z"/></svg>
+            <svg class="lit landscape" viewBox="0 0 1881 836" preserveAspectRatio="none">
+              <path d="M1535 692h12v14h-12zM1553 692h12v14h-12zM1535 711h12v13h-12zM1553 711h12v13h-12zM1625 707h9v14h-9zM1639 707h9v14h-9z"/>
+            </svg>
+            <svg class="lit portrait" viewBox="0 0 941 1672" preserveAspectRatio="none">
+              <path d="M731 1242h9v11h-9zM745 1242h10v11h-10zM731 1258h9v10h-9zM745 1258h10v10h-10zM804 1253h7v11h-7zM815 1253h7v11h-7z"/>
+            </svg>
+          </div>
+          <div class="air" aria-hidden="true">
+            <svg class="trail">
+              <mask id="wake" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+                <path pathLength="1" stroke="white" stroke-width="8"/>
+              </mask>
+              <path mask="url(#wake)" stroke-dasharray="5 9"/>
+            </svg>
+            <svg class="plane" viewBox="-36 -26 72 52"><use href="#glider"/></svg>
+          </div>
           <div class="heading">
             <h1 data-name lang="en"></h1>
             <div id="focus"></div>
+            <svg class="underline" aria-hidden="true" viewBox="0 0 196 16"><path pathLength="1" d="M3 12Q66-1 192 7Q139 7 92 13"/></svg>
           </div>
           <a class="scroll" href="#about">向下滑动<span></span></a>
+          <button id="motion" title="暂停动画" aria-label="暂停动画">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="play" d="m7 4 13 8-13 8Z"/></svg>
+          </button>
         </div>
         <section class="spread about" aria-labelledby="about-title">
           <div class="target"></div>
@@ -52,7 +97,21 @@
       </div>
     </div>
     <section class="spread" id="publications" aria-labelledby="publications-title">
-      <img class="illustration" src="assets/lamp.webp" loading="lazy" alt="月夜的窗边，台灯照亮摊开的笔记本">
+      <div class="illustration">
+        <img src="assets/lamp.webp" fetchpriority="low" alt="月夜的窗边，台灯照亮摊开的笔记本">
+        <svg viewBox="0 0 1122 1402" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="light"><stop stop-color="#fffddd" stop-opacity=".92"/><stop offset="1" stop-color="#ffdf72" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse class="light" cx="731" cy="687" rx="285" ry="221" fill="url(#light)" stroke="none"/>
+          <use href="#spark" x="775" y="82"/><use href="#spark" x="858" y="183"/><use href="#spark" x="663" y="307"/>
+          <use href="#steam" x="172" y="784"/>
+          <g class="sketch" transform="translate(243 994) skewX(-9) rotate(-5)" stroke="#854633" stroke-width="5">
+            <path pathLength="1" d="M6 133 68 70 94 99 141 40 211 133M72 122l47-55m69 34 22-23 58 54M6 141q155-8 270 2"/>
+            <path pathLength="1" d="M52 47a19 19 0 1 1 1 0M46 11q4-6 11 0" stroke="#dd6034"/>
+          </g>
+        </svg>
+      </div>
       <div>
         <h2 id="publications-title">论文</h2>
         <ol class="papers" lang="en">
@@ -86,14 +145,37 @@
       </div>
     </section>
     <section class="spread" id="research" aria-labelledby="research-title">
-      <img class="illustration" src="assets/signals.webp" loading="lazy" alt="仰望夜空中交织的彩色轨迹">
+      <div class="illustration">
+        <img src="assets/signals.webp" fetchpriority="low" alt="仰望夜空中交织的彩色轨迹">
+        <svg viewBox="0 0 1122 1402" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <use href="#spark" x="288" y="104"/><use href="#spark" x="933" y="192"/><use href="#spark" x="713" y="728"/>
+          <g class="signals" stroke="#fff9d0" stroke-width="11">
+            <path pathLength="1" d="M-12 161Q53 180 111 213C226 252 251 410 354 489Q413 557 475 576C590 615 636 548 697 531Q783 605 846 585Q918 550 1068 610L1145 620"/>
+            <path pathLength="1" d="M-16 443Q54 421 99 426C185 429 217 536 354 489C417 547 489 490 555 440C622 379 688 388 721 400C846 492 846 300 1067 330L1140 334"/>
+            <path pathLength="1" d="M-10 683Q52 655 97 635C228 572 234 362 441 353C536 356 613 492 697 531C808 514 809 438 1067 472L1140 470"/>
+          </g>
+        </svg>
+      </div>
       <div>
         <h2 id="research-title">研究项目</h2>
         <ul id="projects"></ul>
       </div>
     </section>
     <section class="spread" id="experience" aria-labelledby="jobs-title">
-      <img class="illustration" src="assets/desk.webp" loading="lazy" alt="落日照进窗边的工作台">
+      <div class="illustration">
+        <img src="assets/desk.webp" fetchpriority="low" alt="落日照进窗边的工作台">
+        <svg viewBox="0 0 1122 1402" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <use href="#steam" x="976" y="920"/>
+          <g transform="translate(641 861) rotate(4) skewX(-11)">
+            <path class="typing" pathLength="1" d="M0 0H136" stroke="#f4a5ac" stroke-width="19" stroke-linecap="butt"/>
+            <path class="cursor" d="M13 -13V13" stroke="#fff9cd" stroke-width="5"/>
+          </g>
+          <g class="windows" stroke="#ffda84" stroke-width="9" stroke-linecap="butt">
+            <path d="M482 383v31m22-31v31M668 439v20M685 439v20"/>
+            <path d="M808 422v36M828 422v36M951 333v45M969 333v45"/>
+          </g>
+        </svg>
+      </div>
       <div>
         <h2 id="jobs-title">秋招与实习</h2>
         <section id="campus-results" aria-labelledby="campus-title">
@@ -104,6 +186,10 @@
       </div>
     </section>
     <section id="contact">
+      <svg class="landing" aria-hidden="true" viewBox="0 0 380 104">
+        <path d="M8 75C100 111 178 61 155 33C119-12 69 98 208 75Q227 70 249 51" stroke-dasharray="5 6"/>
+        <g transform="translate(279 39) rotate(-17)"><use href="#glider" stroke="#b7532f"/></g>
+      </svg>
       <h2>联系我</h2>
       <div class="contact-line">
         <a data-email></a>

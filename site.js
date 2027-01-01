@@ -114,7 +114,8 @@ function measure() {
 function render() {
   frame = null;
   const progress = clamp(window.scrollY / Math.max(1, $("#about").offsetTop));
-  const t = reducedMotion.matches ? Number(progress > 0.5) : progress * progress * (3 - 2 * progress);
+  const t = reducedMotion.matches || document.documentElement.classList.contains("paused")
+    ? Number(progress > 0.5) : progress * progress * (3 - 2 * progress);
   poster.style.inset = endBox.map(d => d*t + "px").join(" ");
   poster.style.setProperty("--t", t);
   poster.style.setProperty("--fade", clamp(1 - t*3.5));
@@ -122,6 +123,8 @@ function render() {
   bio.style.setProperty("--show", clamp((t - 0.65)/0.35));
   bio.inert = t < 0.72;
   scrollLink.inert = t > 0.26;
+  $("#motion").inert = scrollLink.inert;
+  $(".brand").style.setProperty("--progress", 100 * clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) + "%");
   const atBottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   const current = atBottom ? links.at(-1) : links.findLast(link =>
     $(link.hash).getBoundingClientRect().top <= innerHeight * 0.44);

@@ -1,0 +1,205 @@
+/* Navigation and the two paper palettes */
+.symbols { position:absolute; width:0; height:0; overflow:hidden }
+:root { --ease:cubic-bezier(.21,.79,.22,1); --glass:#fff9 }
+:root.night {
+  --paper:#191e30; --ink:#fff1d6; --muted:#c0bdd0; --accent:#ffac78;
+  --line:#ffe5c12f; --glass:#fff2; color-scheme:dark;
+}
+html,nav,.poster img,.poster:after { transition:color .6s,background-color .7s,filter 1.4s,box-shadow .6s }
+body:before { transition:opacity .85s }
+.night body:before { opacity:.11 }
+.night nav { background:#1d2339da; border-color:#ffe4cc2b; box-shadow:0 5px 22px #03071355 }
+.night .brand i { background:#ffd98e; box-shadow:0 0 12px #ffb976bd }
+.night .bio .github { color:var(--paper); background:var(--ink) }
+.night .bio .links .email { background:#faac720b; border-color:#ffad799e }
+.night .bio .links .email:hover,.night #close { color:var(--paper); background:var(--accent) }
+.night .illustration { box-shadow:0 24px 50px -16px #060917b0 }
+.night .poster img { filter:grayscale(.38) sepia(.25) hue-rotate(211deg) brightness(.62) saturate(1.1) }
+.night .poster:after { background-color:#17245038 }
+nav a:hover,nav a[aria-current]:not(.brand),#theme:hover { background:var(--glass) }
+.brand i { position:relative }
+.brand i:after {
+  content:""; position:absolute; inset:-4px; border-radius:50%;
+  background:conic-gradient(var(--accent) var(--progress,0%),transparent 0);
+  mask:radial-gradient(closest-side,transparent 76%,black 83%);
+}
+#theme,#motion { display:grid; place-items:center; border-radius:50%; flex:none; padding:0; width:36px; height:36px }
+#theme { margin-left:4px; transition:background .25s }
+#theme svg { grid-area:1/1; width:19px; height:19px; transition:opacity .45s,transform .8s var(--ease) }
+#theme .sun,.night #theme .moon { opacity:0; transform:rotate(-120deg) scale(.25) }
+.night #theme .sun { opacity:1; transform:none; color:#ffcf70 }
+@media(max-width:450px) {
+  nav a { padding:0 1.5vw }
+  #theme { margin-left:0; width:32px }
+}
+@media(max-width:364px) {
+  .brand span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  nav a { padding:0 2.3vw }
+  .brand { padding-left:12px }
+}
+
+/* The sky stays inside the original scroll-to-portrait frame. */
+.air,.sky,.sky:before,.sky:after,.air .trail {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+.air,.sky { z-index:1 }
+.sky:before {
+  content:""; background:radial-gradient(ellipse 40% 48% at 50% 72%,#ffe27659,transparent);
+  animation:sunset 6s ease-in-out infinite alternate;
+}
+.sky:after {
+  content:""; opacity:0; background:linear-gradient(#101331d9,#21285766 39%,transparent 72%);
+  transition:opacity 1.2s; z-index:-1;
+}
+.night .sky:after { opacity:1 }
+.night .sky:before { background:radial-gradient(ellipse 42% 45% at 50% 75%,#ffa9862e,transparent) }
+.sky svg { position:absolute; opacity:0; fill:#ffdf8f; stroke:none; transition:opacity .5s,transform 1.15s var(--ease) }
+.sky .crescent {
+  width:clamp(44px,5vw,84px); height:auto; left:20%; top:13%;
+  filter:drop-shadow(0 0 16px #ffdc8b61); transform:translateY(40px) rotate(-35deg);
+}
+.night .sky .crescent { opacity:var(--fade); transform:none; fill:#ffe7a9 }
+.sky .lit { inset:0; width:100%; height:100%; filter:drop-shadow(0 0 7px #ffb845) }
+.night .sky .lit { opacity:var(--fade); transition:opacity .6s .35s }
+.sky .portrait { display:none }
+@media (min-aspect-ratio:19/10) {
+  .sky .landscape {
+    width:max(100cqw,225cqh); height:max(100cqh,44.444cqw); left:50%; top:48%; transform:translate(-50%,-48%);
+  }
+}
+@media (max-aspect-ratio:5/4) {
+  .sky .landscape { display:none }
+  .sky .portrait { display:block }
+  .sky .crescent { left:23%; top:11% }
+}
+@media (min-aspect-ratio:4/5) and (max-aspect-ratio:5/4) {
+  .sky .portrait { height:177.68cqw; top:76%; transform:translateY(-76%) }
+}
+.sky i {
+  position:absolute; width:var(--size); height:var(--size); border-radius:50%;
+  background:#ffef94; box-shadow:0 0 6px 2px #ffd558ae,0 0 17px 4px #ffb4368c;
+  animation:drift var(--time) var(--delay) ease-in-out infinite alternate;
+}
+.sky .star {
+  background:#ffefca; box-shadow:0 0 6px #ffe1b8;
+  animation:twinkle var(--time) var(--delay) ease-in-out infinite alternate;
+}
+.sky .star:nth-child(4n) {
+  border-radius:0; transform:scale(3.6); clip-path:polygon(50% 0,60% 39%,100% 50%,60% 59%,50% 100%,40% 59%,0 50%,40% 39%);
+}
+html:not(.night) .sky .star:not(:nth-child(7n)) { display:none }
+@keyframes sunset { from { opacity:.12 } to { opacity:.74 } }
+@keyframes drift {
+  0% { opacity:.06; transform:translate(0,8px) }
+  30% { opacity:1 }
+  54% { opacity:.28; transform:translate(13px,-12px) }
+  75% { opacity:.95 }
+  100% { opacity:.06; transform:translate(-6px,-43px) }
+}
+@keyframes twinkle { from { opacity:.13; scale:.7 } to { opacity:1; scale:1.12 } }
+.air { opacity:var(--fade); --flight:16s linear infinite }
+.air .trail { stroke:#fff5d8; stroke-width:1.6; opacity:.83 }
+.trail mask path { stroke-dasharray:.17 1.1; animation:wake var(--flight) }
+.air .plane {
+  position:absolute; left:0; top:0; width:clamp(44px,4.8vw,80px); height:auto;
+  offset-rotate:auto; animation:glide var(--flight); filter:drop-shadow(1px 4px 3px #4b170c40)
+}
+@keyframes glide { 0% { offset-distance:0% } 74%,100% { offset-distance:100% } }
+@keyframes wake { 0% { stroke-dashoffset:.17 } 86.58%,100% { stroke-dashoffset:-1 } }
+@media(max-width:700px) { .air { --flight:12s linear infinite } }
+.heading { pointer-events:none }
+.heading h1,#focus { animation:arrive 1.1s var(--ease) backwards }
+#focus { animation-delay:.26s }
+.underline {
+  display:block; width:30%; max-width:185px; margin:3px auto 0; height:auto;
+  stroke:#ffe4a3; stroke-width:3; stroke-dasharray:1;
+  animation:draw 1.1s .75s var(--ease) backwards;
+}
+@keyframes draw { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+@keyframes arrive { from { transform:translateY(25px); opacity:0 } to { transform:none; opacity:1 } }
+#motion {
+  position:absolute; bottom:max(26px,env(safe-area-inset-bottom)); right:4vw; z-index:2;
+  border:1px solid #fff9dd78; opacity:var(--fade); background:#25180e38; backdrop-filter:blur(6px);
+}
+#motion:hover { background:#25180e77 }
+#motion svg { fill:currentColor; stroke:none; width:16px }
+#motion .play,.paused #motion .pause { display:none }
+.paused #motion .play { display:block }
+
+/* Matched crop for the artwork and its SVG details. */
+.illustration { position:relative; overflow:hidden; isolation:isolate }
+.illustration img,.illustration svg {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  transition:scale 1.2s var(--ease);
+}
+.illustration svg { pointer-events:none; stroke:none }
+.illustration use[href="#spark"] { animation:starlight 2.7s ease-in-out infinite alternate }
+@keyframes starlight { from { opacity:0 } to { opacity:1; filter:drop-shadow(0 0 15px #ffd26a) } }
+.illustration use[href="#spark"]:nth-of-type(2) { animation-delay:-1.6s }
+.illustration use[href="#spark"]:nth-of-type(3) { animation-delay:-2.6s }
+.light { animation:sunset 2.9s ease-in-out infinite alternate }
+#steam path { stroke-dasharray:46 185; animation:steam 3.5s linear infinite }
+#steam path:nth-child(2) { animation-delay:-1.4s }
+#steam path:nth-child(3) { animation-delay:-2.3s }
+@keyframes steam {
+  from { stroke-dashoffset:46; opacity:0 }
+  35% { opacity:.72 }
+  84%,to { stroke-dashoffset:-185; opacity:0 }
+}
+.sketch { opacity:.82 }
+.sketch path { stroke-dasharray:1; animation:sketch 11s ease-in-out infinite }
+.sketch path + path { animation-delay:.7s }
+@keyframes sketch {
+  0% { stroke-dashoffset:1; opacity:0 }
+  7% { opacity:1 }
+  36%,83% { stroke-dashoffset:0; opacity:1 }
+  99%,100% { stroke-dashoffset:0; opacity:0 }
+}
+.signals path {
+  stroke-dasharray:.04 1.1; filter:drop-shadow(0 0 12px #fff7a9);
+  animation:transmit 4.5s ease-in-out infinite;
+}
+.signals path:nth-child(2) { animation-delay:-1.5s; animation-direction:reverse }
+.signals path:nth-child(3) { animation-delay:-3s }
+@keyframes transmit { from { stroke-dashoffset:.045 } to { stroke-dashoffset:-1.05 } }
+.windows path { animation:lights 7s ease-in-out infinite alternate }
+.windows path + path { animation-delay:-6s }
+@keyframes lights { 0%,26% { opacity:0 } 38%,100% { opacity:1 } }
+.typing { stroke-dasharray:1; animation:typing 5s steps(7) infinite }
+.cursor { animation:cursor 5s steps(7) infinite,blink .9s steps(1) infinite }
+@keyframes typing { 0%,18%,95%,100% { stroke-dashoffset:1 } 57%,77% { stroke-dashoffset:0 } }
+@keyframes cursor { 0%,18%,95%,100% { transform:none } 57%,77% { transform:translateX(136px) } }
+@keyframes blink { 50% { opacity:0 } }
+@media (hover:hover) {
+  .illustration:hover > * { scale:1.045 }
+  .papers li { transition:padding-left .35s var(--ease) }
+  .papers li:hover,.papers li:focus-within { padding-left:10px }
+  .bio svg { transition:transform .35s var(--ease) }
+  .email:hover svg { transform:rotate(-12deg) translateY(-2px) }
+  .github:hover svg { transform:rotate(12deg) scale(1.1) }
+}
+.landing {
+  display:block; margin:0 auto 12px; width:min(310px,80vw); height:auto; stroke:var(--accent);
+  filter:drop-shadow(1px 2px 1px #9c49212a);
+}
+.landing path { animation:dots 2s linear infinite }
+.landing use { animation:bob 3s ease-in-out infinite alternate; filter:drop-shadow(0 2px 1px #853d216b) }
+@keyframes dots { to { stroke-dashoffset:-22 } }
+@keyframes bob { to { transform:translate(6px,-8px) rotate(8deg) } }
+dialog[open] { animation:arrive .38s var(--ease) }
+.entering { animation:arrive .82s var(--ease) var(--wait,0s) backwards }
+.illustration.entering { animation-name:unfold; animation-duration:1s }
+@keyframes unfold {
+  from { opacity:0; clip-path:inset(12% 3% 3% round 28px); transform:translateY(24px) rotate(-1.4deg) }
+  to { opacity:1; clip-path:inset(0 round 26px); transform:none }
+}
+.asleep *,.asleep:before,.asleep *:before { animation-play-state:paused!important }
+.entering:focus-within { animation:none }
+.paused *,.paused *:before,.paused *:after { animation:none!important; transition:none!important }
+.paused .air,.paused .sky i,.paused #steam,.paused .signals,.paused .cursor { display:none }
+.paused { scroll-behavior:auto }
+.paused .illustration:hover > * { scale:1 }
+@media(prefers-reduced-motion:reduce) {
+  #motion,.air,.sky i,#steam,.signals,.cursor { display:none }
+  .illustration:hover > * { scale:1 }
+}
